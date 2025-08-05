@@ -477,3 +477,7 @@ class Board:
     def current_turn(self):
         return self.next_player
 
+    def reset_board(self):
+        for row in self.squares:
+            for square in row:
+                square.piece = None

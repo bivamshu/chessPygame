@@ -23,6 +23,10 @@ class Piece:
     def clear_moves(self):
         self.moves = []
 
+    def set_position(self, row, col):
+        self.row = row
+        self.col = col
+
 class Pawn(Piece):
 
     def __init__(self, color):
@@ -56,3 +60,7 @@ class King(Piece):
         self.left_rook = None
         self.right_rook = None
         super().__init__('king', color, 10000.0)
+
+# In piece.py, inside the Piece class:
+
+

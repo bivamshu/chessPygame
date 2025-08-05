@@ -30,7 +30,7 @@ class Main:
         # Random Bot button
         bot_rect = pygame.Rect(WIDTH // 2 - 150, HEIGHT // 2 + 10, 300, 70)
         pygame.draw.rect(self.screen, (70, 70, 70), bot_rect)
-        bot_text = font.render('Play vs Random Bot', True, (255, 255, 255))
+        bot_text = font.render('Play VS Bot', True, (255, 255, 255))
         bot_text_rect = bot_text.get_rect(center=bot_rect.center)
         self.screen.blit(bot_text, bot_text_rect)
 
@@ -70,7 +70,7 @@ class Main:
 
                 # Let the bot play when it's its turn
                 if game.next_player == 'black' and not dragger.dragging:
-                    from v4 import IntelligentBot
+                    from v6 import IntelligentBot
                     bot = IntelligentBot(board, depth=3)
 
                     piece, move = bot.select_move('black')
