@@ -1,5 +1,7 @@
 import pygame
 
+from textures import load_texture
+
 from const import *
 from board import Board
 from dragger import Dragger
@@ -9,7 +11,6 @@ from square import Square
 class Game:
 
     def __init__(self):
-        self.next_player = 'white'
         self.hovered_sqr = None
         self.board = Board()
         self.dragger = Dragger()
@@ -59,7 +60,7 @@ class Game:
                     # all pieces except dragger piece
                     if piece is not self.dragger.piece:
                         piece.set_texture(size=80)
-                        img = pygame.image.load(piece.texture)
+                        img = load_texture(piece.texture)
                         img_center = col * SQSIZE + SQSIZE // 2, row * SQSIZE + SQSIZE // 2
                         piece.texture_rect = img.get_rect(center=img_center)
                         surface.blit(img, piece.texture_rect)
@@ -105,8 +106,13 @@ class Game:
 
     # other methods
 
+    @property
+    def next_player(self):
+        # the board is the single source of truth for whose turn it is
+        return self.board.next_player
+
     def next_turn(self):
-        self.next_player = 'white' if self.next_player == 'black' else 'black'
+        self.board.next_turn()
 
     def set_hover(self, row, col):
         self.hovered_sqr = self.board.squares[row][col]

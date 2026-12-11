@@ -1,4 +1,3 @@
-import copy
 from piece import Pawn, Knight, Bishop, Rook, Queen, King
 
 piece_values = {
@@ -76,57 +75,52 @@ king_pst = [
         [ 20,  30,  10,   0,   0,  10,  30,  20]
     ]
 
+MATE_SCORE = 1_000_000
+QUIESCENCE_MAX_DEPTH = 4
+
+
 class IntelligentBot:
+    """v6: negamax alpha-beta + quiescence search, material + PST + king safety.
+
+    All scores are from the point of view of the side to move in the node,
+    except `evaluate(color)` which scores from `color`'s point of view.
+    """
+
     def __init__(self, board, depth=2):
         self.board = board
         self.depth = depth
         self.color = None  # Bot's color (set when move is selected)
 
-    def evaluate(self):
+    # ------------------------------------------------------------------
+    # evaluation
+    # ------------------------------------------------------------------
+
+    def evaluate(self, color=None):
+        color = color or self.color
         score = 0
-        
-        # Material and positional evaluation
         for row_idx, row in enumerate(self.board.squares):
             for col_idx, square in enumerate(row):
                 piece = square.piece
                 if piece:
-                    material = piece_values.get(type(piece), 0)
-                    positional = self.pst_bonus(piece, row_idx, col_idx)
-                    total = material + positional
-                    score += total if piece.color == self.color else -total
-        
-        # King safety evaluation
-        king_safety_score = self.evaluate_king_safety()
-        score += king_safety_score
-        
+                    total = piece_values.get(type(piece), 0) + self.pst_bonus(piece, row_idx, col_idx)
+                    score += total if piece.color == color else -total
+        score += self.king_safety_score(color) - self.king_safety_score(self._opponent(color))
         return score
 
     def evaluate_king_safety(self):
-        """Evaluates king safety for both sides and returns the difference"""
-        my_king_safety = self.king_safety_score(self.color)
-        opponent_king_safety = self.king_safety_score(self._opponent_color())
-        return my_king_safety - opponent_king_safety
+        """Kept for compatibility: king-safety difference from the bot's view."""
+        return self.king_safety_score(self.color) - self.king_safety_score(self._opponent(self.color))
 
     def king_safety_score(self, color):
         """Calculate king safety score for a given color"""
         king_pos = self.find_king(color)
         if not king_pos:
-            return -10000  # King not found (shouldn't happen in normal game)
-        
+            return -10000
         safety_score = 0
-        
-        # Pawn shield evaluation
         safety_score += self.evaluate_pawn_shield(king_pos, color)
-        
-        # Open files near king penalty
         safety_score -= self.evaluate_open_files_near_king(king_pos, color)
-        
-        # Enemy piece attacks near king
         safety_score -= self.evaluate_attacks_near_king(king_pos, color)
-        
-        # King exposure penalty (distance from back rank)
         safety_score -= self.evaluate_king_exposure(king_pos, color)
-        
         return safety_score
 
     def find_king(self, color):
@@ -211,7 +205,7 @@ class IntelligentBot:
         """Count enemy pieces that can attack squares near the king"""
         king_row, king_col = king_pos
         attack_penalty = 0
-        opponent_color = self._opponent_color()
+        opponent_color = 'white' if color == 'black' else 'black'
         
         # Check all squares around the king
         for row_offset in [-1, 0, 1]:
@@ -293,88 +287,102 @@ class IntelligentBot:
     def evaluate_king_exposure(self, king_pos, color):
         """Penalize king being too far from back rank"""
         king_row, king_col = king_pos
-        back_rank = 0 if color == 'white' else 7
+        back_rank = 7 if color == 'white' else 0  # white starts on row 7 in this board
         
         # Penalty increases with distance from back rank
         distance_penalty = abs(king_row - back_rank) * 15
         
         return distance_penalty
 
+    # ------------------------------------------------------------------
+    # search
+    # ------------------------------------------------------------------
+
+    def ordered_moves(self, color, captures_only=False):
+        moves = self.board.get_all_valid_moves(color)
+        if captures_only:
+            moves = [(p, m) for p, m in moves if m.final.piece is not None]
+        moves.sort(key=lambda m: self.score_move(*m), reverse=True)
+        return moves
+
     def select_move(self, color, return_eval=False):
         self.color = color
         best_score = float('-inf')
         best_move = None
         best_piece = None
+        alpha, beta = -float('inf'), float('inf')
 
-        moves = self.board.get_all_valid_moves(color)
-        moves.sort(key=lambda m: self.score_move(*m), reverse=True)
-
-        for piece, move in moves:
+        for piece, move in self.ordered_moves(color):
             self.board.make_move(piece, move)
             self.board.next_turn()
-
-            score = self.minimax(self.depth - 1, float('-inf'), float('inf'), False)
-
+            score = -self.negamax(self.depth - 1, -beta, -alpha, self._opponent(color), 1)
             self.board.prev_turn()
             self.board.unmake_move()
 
             if score > best_score:
-                best_score = score
-                best_move = move
-                best_piece = piece
+                best_score, best_move, best_piece = score, move, piece
+            alpha = max(alpha, score)  # narrow the window for the remaining root moves
 
+        if best_move is None:
+            best_score = 0
         if return_eval:
             return best_piece, best_move, best_score
-        else:
-            return best_piece, best_move
+        return best_piece, best_move
 
+    def negamax(self, depth, alpha, beta, color, ply):
+        if depth <= 0:
+            return self.quiescence(alpha, beta, color, 0)
+
+        moves = self.ordered_moves(color)
+        if not moves:
+            # checkmate: prefer the fastest mate / slowest loss; stalemate is a draw
+            return -(MATE_SCORE - ply) if self.board.in_check(color) else 0
+
+        for piece, move in moves:
+            self.board.make_move(piece, move)
+            self.board.next_turn()
+            score = -self.negamax(depth - 1, -beta, -alpha, self._opponent(color), ply + 1)
+            self.board.prev_turn()
+            self.board.unmake_move()
+
+            if score >= beta:
+                return beta
+            if score > alpha:
+                alpha = score
+        return alpha
 
     def minimax(self, depth, alpha, beta, maximizing):
-        if depth == 0:
-            return self.evaluate()
-        if self.board.is_checkmate(self.color) or self.board.is_checkmate(self._opponent_color()):
-            return self.evaluate()
+        """Old API kept for callers that still use it; delegates to negamax."""
+        color = self.color if maximizing else self._opponent(self.color)
+        score = self.negamax(depth, alpha, beta, color, 0)
+        return score if maximizing else -score
 
+    def quiescence(self, alpha, beta, color, qdepth):
+        """Search captures only until the position is quiet, to avoid the horizon effect."""
+        stand_pat = self.evaluate(color)
+        if stand_pat >= beta:
+            return beta
+        if stand_pat > alpha:
+            alpha = stand_pat
+        if qdepth >= QUIESCENCE_MAX_DEPTH:
+            return alpha
 
-        color = self.color if maximizing else self._opponent_color()
-        moves = self.board.get_all_valid_moves(color)
-        moves.sort(key=lambda m: self.score_move(*m), reverse=True)
+        for piece, move in self.ordered_moves(color, captures_only=True):
+            self.board.make_move(piece, move)
+            self.board.next_turn()
+            score = -self.quiescence(-beta, -alpha, self._opponent(color), qdepth + 1)
+            self.board.prev_turn()
+            self.board.unmake_move()
 
-        if not moves:
-            return self.evaluate()
+            if score >= beta:
+                return beta
+            if score > alpha:
+                alpha = score
+        return alpha
 
-        if maximizing:
-            max_eval = float('-inf')
-            for piece, move in moves:
-                self.board.make_move(piece, move)
-                self.board.next_turn()
-
-                eval = self.minimax(depth - 1, alpha, beta, False)
-
-                self.board.prev_turn()
-                self.board.unmake_move()
-
-                max_eval = max(max_eval, eval)
-                alpha = max(alpha, eval)
-                if beta <= alpha:
-                    break
-            return max_eval
-        else:
-            min_eval = float('inf')
-            for piece, move in moves:
-                self.board.make_move(piece, move)
-                self.board.next_turn()
-
-                eval = self.minimax(depth - 1, alpha, beta, True)
-
-                self.board.prev_turn()
-                self.board.unmake_move()
-
-                min_eval = min(min_eval, eval)
-                beta = min(beta, eval)
-                if beta <= alpha:
-                    break
-            return min_eval
+    # ------------------------------------------------------------------
+    # helpers
+    # ------------------------------------------------------------------
 
     def pst_bonus(self, piece, row, col):
         if isinstance(piece, Pawn):
@@ -391,47 +399,20 @@ class IntelligentBot:
             table = king_pst
         else:
             return 0
-
-        # Flip for black pieces (mirror vertically)
+        # Tables are written from white's view; mirror vertically for black
         return table[row][col] if piece.color == 'white' else table[7 - row][col]
 
+    @staticmethod
+    def _opponent(color):
+        return 'white' if color == 'black' else 'black'
+
     def _opponent_color(self):
-        return 'white' if self.color == 'black' else 'black'
+        return self._opponent(self.color)
 
     def score_move(self, piece, move):
-        """Assigns a score to the move based on MVV-LVA (Most Valuable Victim - Least Valuable Attacker)."""
+        """MVV-LVA (Most Valuable Victim - Least Valuable Attacker) ordering."""
         if move.final.piece:
             victim_value = piece_values.get(type(move.final.piece), 0)
             attacker_value = piece_values.get(type(piece), 1)
-            return 10_000 + victim_value - attacker_value  # High priority for better captures
-        return 0  # Quiet move
-    
-    def quiescence(self, alpha, beta):
-        stand_pat = self.evaluate()
-        if stand_pat >= beta:
-            return beta
-        if alpha < stand_pat:
-            alpha = stand_pat
-
-        # Generate all capture moves for current player
-        color = self.color
-        captures = [(piece, move) for piece, move in self.board.get_all_valid_moves(color)
-                    if move.final.piece is not None]
-
-        captures.sort(key=lambda m: self.score_move(*m), reverse=True)
-
-        for piece, move in captures:
-            self.board.make_move(piece, move)
-            self.board.next_turn()
-
-            score = -self.quiescence(-beta, -alpha)
-
-            self.board.prev_turn()
-            self.board.unmake_move()
-
-            if score >= beta:
-                return beta
-            if score > alpha:
-                alpha = score
-
-        return alpha
+            return 10_000 + victim_value - attacker_value
+        return 0

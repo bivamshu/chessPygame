@@ -1,5 +1,7 @@
 import pygame
 
+from textures import load_texture
+
 from const import *
 
 class Dragger:
@@ -19,7 +21,7 @@ class Dragger:
         self.piece.set_texture(size=128)
         texture = self.piece.texture
         # img
-        img = pygame.image.load(texture)
+        img = load_texture(texture)
         # rect
         img_center = (self.mouseX, self.mouseY)
         self.piece.texture_rect = img.get_rect(center=img_center)
