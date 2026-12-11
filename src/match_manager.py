@@ -1,34 +1,214 @@
 """Bot-vs-bot match runner.
 
-Usage (from the repo root):
-    python src/match_manager.py            # v6 vs v4, 20 games
-or from code:
+Command line (from the repo root):
+    python src/match_manager.py --a v7 --b v6 --games 20 --depth 3
+    python src/match_manager.py --a v7 --b v6 --games 40 --workers 4 --pgn out.pgn --csv out.csv
+    python src/match_manager.py --a v7 --b random --games 2 --show          # watch live
+    python src/match_manager.py --a v7 --b stockfish --b-arg elo=1500       # see stockfish_bot.py
+Bots: v1 ... v7, random, stockfish. Extra constructor arguments: --a-arg / --b-arg key=value.
+
+From code:
     MatchManager(BotA, BotB, depth=2).run_series(games=20)
 """
+import argparse
+import csv
+import importlib
+import json
+import os
 import random
 import time
 import traceback
+from concurrent.futures import ProcessPoolExecutor, as_completed
+
+os.environ.setdefault('PYGAME_HIDE_SUPPORT_PROMPT', '1')
 
 from board import Board
+from notation import san as to_san, find_move, pgn, result_string
+from stats import elo_difference, sprt, opening_diversity
+
+BOT_SPECS = {
+    'v1': ('v1', 'IntelligentBot'),
+    'v2': ('v2', 'IntelligentBot'),
+    'v3': ('v3_piece_square_table', 'IntelligentBot'),
+    'v4': ('v4', 'IntelligentBot'),
+    'v5': ('v5_quiesence', 'IntelligentBot'),
+    'v6': ('v6', 'IntelligentBot'),
+    'v7': ('v7', 'IntelligentBot'),
+    'random': ('random_bot', 'RandomBot'),
+    'stockfish': ('stockfish_bot', 'StockfishBot'),
+}
+
+
+def resolve_bot(spec):
+    module, cls = BOT_SPECS[spec]
+    return getattr(importlib.import_module(module), cls)
+
+
+def _ask(bot, color, log_eval):
+    """Ask a bot for (piece, move, eval or None), whatever its select_move signature."""
+    if log_eval:
+        try:
+            piece, move, score = bot.select_move(color, return_eval=True)
+            return piece, move, score
+        except TypeError:
+            pass
+    piece, move = bot.select_move(color)[:2]
+    return piece, move, None
+
+
+def play_single_game(task, on_move=None):
+    """Play one game described by `task` (a dict). Top-level so it can run in a
+    worker process. Returns a result dict (see the end of the function).
+
+    on_move(board) is called after every move (used by the live view).
+    """
+    board = Board()
+    if task.get('start_fen'):
+        board.load_fen(task['start_fen'])
+    for uci in task.get('opening', []):
+        piece, move = find_move(board, uci)
+        board.make_move(piece, move)
+        board.next_turn()
+    start_fen = board.fen()
+    black_starts = board.next_player == 'black'
+    start_fullmove = board.fullmove_number
+
+    bots = {
+        'white': task['white_cls'](board, depth=task['depth'], **task.get('white_kwargs', {})),
+        'black': task['black_cls'](board, depth=task['depth'], **task.get('black_kwargs', {})),
+    }
+    sans, ucis, times, evals = [], [], [], []
+    t_start = time.time()
+    winner = reason = None
+
+    while True:
+        color = board.next_player
+        result = board.game_result(color)
+        if result:
+            reason, w = result
+            winner = w or 'draw'
+            break
+        if len(sans) >= task['max_moves']:
+            winner, reason = 'draw', 'move cap'
+            break
+        t0 = time.time()
+        try:
+            piece, move, score = _ask(bots[color], color, task.get('log_eval', False))
+        except Exception:
+            winner, reason = 'error', f'{color} bot raised: {traceback.format_exc(limit=3)}'
+            break
+        times.append(time.time() - t0)
+        if piece is None or move is None:
+            winner, reason = 'error', f'{color} bot returned no move'
+            break
+        sans.append(to_san(board, piece, move))
+        ucis.append(move.uci())
+        evals.append(score)
+        board.make_move(piece, move)
+        board.next_turn()
+        if on_move:
+            on_move(board)
+
+    for bot in bots.values():
+        close = getattr(bot, 'close', None)
+        if close:
+            close()
+
+    return {
+        'index': task['index'],
+        'white': task['white_name'],
+        'black': task['black_name'],
+        'winner': winner,
+        'reason': reason,
+        'start_fen': start_fen,
+        'black_starts': black_starts,
+        'start_fullmove': start_fullmove,
+        'opening': task.get('opening', []),
+        'san': sans,
+        'uci': ucis,
+        'move_times': times,
+        'evals': evals,
+        'plies': len(sans),
+        'duration': time.time() - t_start,
+    }
+
+
+class LiveView:
+    """Optional pygame window showing the board while games are played."""
+
+    def __init__(self):
+        import pygame
+        from game import Game
+        from const import BOARD_SIZE
+        self.pygame = pygame
+        pygame.init()
+        self.screen = pygame.display.set_mode((BOARD_SIZE, BOARD_SIZE))
+        pygame.display.set_caption('MatchManager - live')
+        self.game = Game()
+
+    def __call__(self, board):
+        pg = self.pygame
+        for event in pg.event.get():
+            if event.type == pg.QUIT:
+                raise KeyboardInterrupt('live view closed')
+        self.game.board = board
+        self.game.show_bg(self.screen)
+        self.game.show_last_move(self.screen)
+        self.game.show_check(self.screen)
+        self.game.show_pieces(self.screen)
+        pg.display.update()
+
+    def close(self):
+        self.pygame.quit()
 
 
 class MatchManager:
     def __init__(self, bot_a_cls, bot_b_cls, depth=2, name_a=None, name_b=None,
-                 max_moves=200, opening_plies=4, seed=0, verbose=False):
+                 max_moves=200, opening_plies=4, seed=0, verbose=False,
+                 a_kwargs=None, b_kwargs=None, openings_file=None, log_eval=False):
+        """
+        max_moves      ply cap per game (draw when reached)
+        opening_plies  random plies played before the bots take over (when no
+                       openings_file is given); each opening is played twice,
+                       once with each colour assignment
+        openings_file  text file with one FEN per line (EPD/FEN; '#' comments)
+        log_eval       record each bot's eval per move (if the bot supports it)
+        """
         self.bot_a_cls = bot_a_cls
         self.bot_b_cls = bot_b_cls
         self.depth = depth
         self.name_a = name_a or f"{bot_a_cls.__module__}.{bot_a_cls.__name__}"
         self.name_b = name_b or f"{bot_b_cls.__module__}.{bot_b_cls.__name__}"
-        self.max_moves = max_moves          # plies
-        self.opening_plies = opening_plies  # random plies to diversify games
+        self.max_moves = max_moves
+        self.opening_plies = opening_plies
         self.rng = random.Random(seed)
         self.verbose = verbose
+        self.a_kwargs = a_kwargs or {}
+        self.b_kwargs = b_kwargs or {}
+        self.log_eval = log_eval
+        self.opening_fens = self._read_openings(openings_file) if openings_file else None
+        self.results = []
 
     # ------------------------------------------------------------------
+    # openings
+    # ------------------------------------------------------------------
+
+    @staticmethod
+    def _read_openings(path):
+        fens = []
+        with open(path, encoding='utf-8') as f:
+            for line in f:
+                line = line.split('#', 1)[0].strip()
+                if line:
+                    parts = line.split()
+                    # EPD lines have 4 fields; add clocks to make a FEN
+                    fens.append(' '.join(parts[:6]) if len(parts) >= 6 else ' '.join(parts[:4]) + ' 0 1')
+        if not fens:
+            raise ValueError(f'No positions in {path}')
+        return fens
 
     def random_opening(self):
-        """Return a list of random legal plies as ((fr, fc), (tr, tc)) tuples."""
+        """A list of random legal plies (UCI) from the start position."""
         board = Board()
         plies = []
         for _ in range(self.opening_plies):
@@ -36,117 +216,245 @@ class MatchManager:
             if not moves:
                 break
             piece, move = self.rng.choice(moves)
-            plies.append(((move.initial.row, move.initial.col), (move.final.row, move.final.col)))
+            plies.append(move.uci())
             board.make_move(piece, move)
             board.next_turn()
         return plies
 
-    @staticmethod
-    def apply_opening(board, plies):
-        for (fr, fc), (tr, tc) in plies:
-            piece = board.squares[fr][fc].piece
-            board.calc_moves(piece, fr, fc)
-            move = next(m for m in piece.moves if (m.final.row, m.final.col) == (tr, tc))
-            board.make_move(piece, move)
-            board.next_turn()
-
-    @staticmethod
-    def position_key(board):
-        # placement + side to move + castling rights + en passant square
-        return ' '.join(board.fen().split()[:4])
-
-    def play_game(self, white_cls, black_cls, opening):
-        """Play one game. Returns (winner, reason) - winner is 'white', 'black',
-        'draw' or 'error'."""
-        board = Board()
-        self.apply_opening(board, opening)
-        bots = {'white': white_cls(board, depth=self.depth),
-                'black': black_cls(board, depth=self.depth)}
-        seen = {}
-        plies = 0
-
-        while True:
-            color = board.next_player  # side to move comes from the board
-
-            result = board.game_result(color)
-            if result:
-                reason, winner = result
-                return (winner or 'draw'), reason
-
-            key = self.position_key(board)
-            seen[key] = seen.get(key, 0) + 1
-            if seen[key] >= 3:
-                return 'draw', 'threefold repetition'
-            if board.halfmove_clock >= 100:
-                return 'draw', '50-move rule'
-            if plies >= self.max_moves:
-                return 'draw', 'move cap'
-
-            try:
-                piece, move = bots[color].select_move(color)[:2]
-            except Exception:
-                traceback.print_exc()
-                return 'error', f'{color} bot raised an exception'
-            if piece is None or move is None:
-                return 'error', f'{color} bot returned no move'
-
-            if self.verbose:
-                print(f"  {plies + 1}. {color} {piece.name} {move}")
-            board.make_move(piece, move)
-            board.next_turn()
-            plies += 1
+    def make_tasks(self, games):
+        tasks = []
+        opening, start_fen = [], None
+        for g in range(games):
+            if g % 2 == 0:
+                if self.opening_fens:
+                    start_fen = self.opening_fens[(g // 2) % len(self.opening_fens)]
+                    opening = []
+                else:
+                    opening = self.random_opening()
+            a_white = g % 2 == 0
+            tasks.append({
+                'index': g,
+                'white_cls': self.bot_a_cls if a_white else self.bot_b_cls,
+                'black_cls': self.bot_b_cls if a_white else self.bot_a_cls,
+                'white_name': self.name_a if a_white else self.name_b,
+                'black_name': self.name_b if a_white else self.name_a,
+                'white_kwargs': self.a_kwargs if a_white else self.b_kwargs,
+                'black_kwargs': self.b_kwargs if a_white else self.a_kwargs,
+                'depth': self.depth,
+                'max_moves': self.max_moves,
+                'opening': opening,
+                'start_fen': start_fen,
+                'log_eval': self.log_eval,
+            })
+        return tasks
 
     # ------------------------------------------------------------------
+    # running
+    # ------------------------------------------------------------------
 
-    def run_series(self, games=10):
-        score = {self.name_a: 0, self.name_b: 0, 'draws': 0, 'errors': 0}
-        reasons = {}
+    def run_series(self, games=10, workers=1, show=False, pgn_path=None,
+                   csv_path=None, json_path=None):
+        """Play `games` games and print a summary. Returns the score dict.
+
+        workers  >1 plays games in parallel processes (not with show=True)
+        show     open a pygame window and watch the games live
+        """
+        tasks = self.make_tasks(games)
+        self.results = []
         start = time.time()
-        print(f"{self.name_a} vs {self.name_b} - {games} games, depth {self.depth}")
-        print('-' * 60)
+        print(f"{self.name_a} vs {self.name_b} - {games} games, depth {self.depth}, "
+              f"{'%d workers' % workers if workers > 1 else 'sequential'}")
+        print('-' * 72)
 
-        opening = None
-        for g in range(games):
-            # each opening is played twice, once with each colour assignment
-            if g % 2 == 0:
-                opening = self.random_opening()
-            a_is_white = g % 2 == 0
-            white_cls, black_cls = ((self.bot_a_cls, self.bot_b_cls) if a_is_white
-                                    else (self.bot_b_cls, self.bot_a_cls))
-            white_name, black_name = ((self.name_a, self.name_b) if a_is_white
-                                      else (self.name_b, self.name_a))
+        if workers > 1:
+            if show:
+                print('(live view is not available with parallel workers)')
+            with ProcessPoolExecutor(max_workers=workers) as pool:
+                futures = [pool.submit(play_single_game, t) for t in tasks]
+                for fut in as_completed(futures):
+                    self._record(fut.result(), games, start)
+        else:
+            view = LiveView() if show else None
+            try:
+                for t in tasks:
+                    self._record(play_single_game(t, on_move=view), games, start)
+            finally:
+                if view:
+                    view.close()
 
-            t0 = time.time()
-            winner, reason = self.play_game(white_cls, black_cls, opening)
-            reasons[reason] = reasons.get(reason, 0) + 1
-
-            if winner == 'white':
-                score[white_name] += 1
-                text = f'{white_name} wins'
-            elif winner == 'black':
-                score[black_name] += 1
-                text = f'{black_name} wins'
-            elif winner == 'draw':
-                score['draws'] += 1
-                text = 'draw'
-            else:
-                score['errors'] += 1
-                text = 'ERROR'
-            print(f"Game {g + 1}/{games}: {white_name} (W) vs {black_name} (B): "
-                  f"{text} by {reason} [{time.time() - t0:.1f}s, total {time.time() - start:.0f}s]")
-
-        played = games - score['errors']
-        print('\n' + '=' * 60)
-        print('FINAL RESULTS')
-        print('=' * 60)
-        for key in (self.name_a, self.name_b, 'draws', 'errors'):
-            pct = (score[key] / played * 100) if played and key != 'errors' else 0
-            print(f"{key:30} {score[key]:4}" + (f"  ({pct:.1f}%)" if key != 'errors' else ''))
-        print('Terminations:', ', '.join(f'{r}: {n}' for r, n in reasons.items()))
+        self.results.sort(key=lambda r: r['index'])
+        score = self.summary(time.time() - start)
+        if pgn_path:
+            self.save_pgn(pgn_path)
+        if csv_path:
+            self.save_csv(csv_path)
+        if json_path:
+            self.save_json(json_path, score)
         return score
+
+    def _record(self, r, total, start):
+        self.results.append(r)
+        done = len(self.results)
+        elapsed = time.time() - start
+        eta = elapsed / done * (total - done)
+        a = self._wdl()
+        text = (f"{r['winner']} wins" if r['winner'] in ('white', 'black')
+                else 'draw' if r['winner'] == 'draw' else 'ERROR')
+        reason = r['reason'].splitlines()[0] if r['reason'] else ''
+        print(f"[{done:>3}/{total} {done / total:5.1%}] Game {r['index'] + 1}: "
+              f"{r['white']} (W) vs {r['black']} (B): {text} by {reason} "
+              f"in {r['plies']} plies, {r['duration']:.1f}s | "
+              f"{self.name_a} +{a[0]} ={a[1]} -{a[2]} | elapsed {elapsed:.0f}s, ETA {eta:.0f}s")
+        if r['winner'] == 'error' and self.verbose:
+            print(r['reason'])
+
+    def _wdl(self):
+        """Wins / draws / losses / errors from bot A's point of view."""
+        w = d = l = e = 0
+        for r in self.results:
+            if r['winner'] == 'error':
+                e += 1
+            elif r['winner'] == 'draw':
+                d += 1
+            else:
+                winner_name = r['white'] if r['winner'] == 'white' else r['black']
+                if winner_name == self.name_a:
+                    w += 1
+                else:
+                    l += 1
+        return w, d, l, e
+
+    def summary(self, elapsed):
+        w, d, l, e = self._wdl()
+        played = w + d + l
+        reasons = {}
+        for r in self.results:
+            key = r['reason'].splitlines()[0] if r['reason'] else '?'
+            if r['winner'] == 'error':
+                key = 'error'
+            reasons[key] = reasons.get(key, 0) + 1
+
+        times = {self.name_a: [], self.name_b: []}
+        for r in self.results:
+            for i, t in enumerate(r['move_times']):
+                white_moved = (i % 2 == 0) != r['black_starts']
+                times[r['white'] if white_moved else r['black']].append(t)
+
+        elo, margin = elo_difference(w, d, l)
+        llr, lo, hi, decision = sprt(w, d, l)
+        diversity, distinct = opening_diversity([r['uci'] for r in self.results], plies=10)
+
+        def pct(x):
+            return f'{x / played * 100:5.1f}%' if played else '   - '
+
+        print('\n' + '=' * 72)
+        print('FINAL RESULTS')
+        print('=' * 72)
+        print(f"{'':24}{'games':>8}{'share':>9}{'avg move time':>16}")
+        for name, n in ((self.name_a + ' wins', w), (self.name_b + ' wins', l), ('draws', d)):
+            avg = ''
+            bot = name[:-5] if name.endswith(' wins') else None
+            if bot in times and times[bot]:
+                avg = f"{sum(times[bot]) / len(times[bot]):.2f}s"
+            print(f'{name:24}{n:>8}{pct(n):>9}{avg:>16}')
+        print(f"{'errors':24}{e:>8}")
+        print(f"\nScore of {self.name_a}: {w + d / 2:.1f}/{played}")
+        print(f"Elo difference: {elo:+.0f} +/- {margin:.0f} (95%)")
+        print(f"SPRT [0, 10] llr {llr:.2f} (bounds {lo:.2f}, {hi:.2f}): {decision}")
+        print(f"Opening diversity (first 10 plies): {distinct} distinct / {len(self.results)} games "
+              f"({diversity:.0%})")
+        print('Terminations: ' + ', '.join(f'{k}: {v}' for k, v in reasons.items()))
+        print(f'Total time: {elapsed:.0f}s')
+        return {self.name_a: w, self.name_b: l, 'draws': d, 'errors': e,
+                'elo': elo, 'elo_margin': margin, 'sprt_llr': llr, 'sprt': decision,
+                'opening_diversity': diversity}
+
+    # ------------------------------------------------------------------
+    # output files
+    # ------------------------------------------------------------------
+
+    def save_pgn(self, path):
+        with open(path, 'w', encoding='utf-8') as f:
+            for r in self.results:
+                headers = {'Event': f'{self.name_a} vs {self.name_b}', 'Round': str(r['index'] + 1),
+                           'White': r['white'], 'Black': r['black'],
+                           'Termination': (r['reason'] or '').splitlines()[0]}
+                start_fen = r['start_fen'] if r['start_fen'] != Board().fen() else None
+                f.write(pgn(r['san'], headers, result_string(r['winner']), start_fen=start_fen,
+                            start_fullmove=r['start_fullmove'], black_starts=r['black_starts']))
+                f.write('\n')
+        print(f'PGN saved to {path}')
+
+    def save_csv(self, path):
+        fields = ['game', 'white', 'black', 'result', 'reason', 'plies', 'duration_s',
+                  'avg_move_time_s', 'start_fen', 'moves']
+        with open(path, 'w', newline='', encoding='utf-8') as f:
+            w = csv.writer(f)
+            w.writerow(fields)
+            for r in self.results:
+                avg = sum(r['move_times']) / len(r['move_times']) if r['move_times'] else 0
+                w.writerow([r['index'] + 1, r['white'], r['black'], result_string(r['winner']),
+                            (r['reason'] or '').splitlines()[0], r['plies'], f"{r['duration']:.2f}",
+                            f'{avg:.3f}', r['start_fen'], ' '.join(r['uci'])])
+        print(f'CSV saved to {path}')
+
+    def save_json(self, path, score):
+        data = {'bot_a': self.name_a, 'bot_b': self.name_b, 'depth': self.depth,
+                'summary': {k: (v if v not in (float('inf'), float('-inf')) else str(v))
+                            for k, v in score.items()},
+                'games': self.results}
+        with open(path, 'w', encoding='utf-8') as f:
+            json.dump(data, f, indent=1, default=str)
+        print(f'JSON saved to {path}')
+
+
+def _parse_kwargs(pairs):
+    out = {}
+    for pair in pairs or []:
+        key, value = pair.split('=', 1)
+        for conv in (int, float):
+            try:
+                value = conv(value)
+                break
+            except ValueError:
+                pass
+        else:
+            if value.lower() in ('true', 'false'):
+                value = value.lower() == 'true'
+            elif value.lower() == 'none':
+                value = None
+        out[key] = value
+    return out
+
+
+def main():
+    p = argparse.ArgumentParser(description='Play a series of bot-vs-bot games.')
+    p.add_argument('--a', default='v7', choices=BOT_SPECS)
+    p.add_argument('--b', default='v6', choices=BOT_SPECS)
+    p.add_argument('--a-arg', action='append', help='constructor argument for bot A, key=value')
+    p.add_argument('--b-arg', action='append', help='constructor argument for bot B, key=value')
+    p.add_argument('--games', type=int, default=20)
+    p.add_argument('--depth', type=int, default=3)
+    p.add_argument('--max-moves', type=int, default=200, help='ply cap per game')
+    p.add_argument('--opening-plies', type=int, default=4)
+    p.add_argument('--openings', help='file with one FEN/EPD per line')
+    p.add_argument('--seed', type=int, default=0)
+    p.add_argument('--workers', type=int, default=1, help='parallel worker processes')
+    p.add_argument('--show', action='store_true', help='watch the games in a window')
+    p.add_argument('--log-eval', action='store_true', help='record each bot eval per move (JSON)')
+    p.add_argument('--pgn')
+    p.add_argument('--csv')
+    p.add_argument('--json')
+    args = p.parse_args()
+
+    mm = MatchManager(resolve_bot(args.a), resolve_bot(args.b), depth=args.depth,
+                      name_a=args.a, name_b=args.b, max_moves=args.max_moves,
+                      opening_plies=args.opening_plies, seed=args.seed,
+                      a_kwargs=_parse_kwargs(args.a_arg), b_kwargs=_parse_kwargs(args.b_arg),
+                      openings_file=args.openings, log_eval=args.log_eval)
+    mm.run_series(args.games, workers=args.workers, show=args.show,
+                  pgn_path=args.pgn, csv_path=args.csv, json_path=args.json)
 
 
 if __name__ == '__main__':
-    from v4 import IntelligentBot as BotV4
-    from v6 import IntelligentBot as BotV6
-    MatchManager(BotV6, BotV4, depth=2, name_a='v6', name_b='v4').run_series(games=20)
+    main()

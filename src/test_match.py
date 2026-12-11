@@ -1,7 +1,8 @@
+"""Quick v7 vs v6 series. For more options use: python src/match_manager.py --help"""
 from match_manager import MatchManager
+from v7 import IntelligentBot as BotV7
 from v6 import IntelligentBot as BotV6
-from v4 import IntelligentBot as BotV4
 
 if __name__ == "__main__":
-    manager = MatchManager(BotV6, BotV4, depth=2, name_a='v6', name_b='v4')
+    manager = MatchManager(BotV7, BotV6, depth=3, name_a='v7', name_b='v6')
     manager.run_series(games=20)

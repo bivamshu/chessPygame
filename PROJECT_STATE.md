@@ -5,16 +5,15 @@ This file describes what is implemented and what remains. Keep it current: updat
 - Detailed task list: [`TODO.md`](TODO.md)
 - Log of every change: [`CHANGELOG.md`](CHANGELOG.md)
 
-_Last updated: 2026-12-12, after bug-fix pass #1 (not yet committed)._
+_Last updated: 2026-12-12, after the P1 pass. Bug-fix pass #1 is commit `84cd134`; the P1 pass is the commit after it._
 
 ---
 
 ## 1. Overview
 
-This is a chess game written in Python with **pygame**. It includes a series of home-grown chess bots (`v1` to `v6`), each version adding one engine idea. There are also tools to make the bots play each other (the match manager) or Stockfish (via **python-chess**).
+This is a chess game written in Python with **pygame**. It includes a series of home-grown chess bots (`v1` to `v7`), each version adding engine ideas. There are also tools to make the bots play each other or Stockfish, measure the results (Elo, SPRT), and replay the games.
 
 - **Environment:** Python 3.11, pygame 2.6, python-chess, pytest.
-- **Controls:** drag pieces with the mouse. `T` cycles the theme, `R` restarts the game. After the game ends, click to return to the menu.
 
 ### How to run
 
@@ -22,91 +21,116 @@ Run everything from the repo root:
 
 | What | Command |
 |---|---|
-| The game | `python src/main.py` (asset paths are absolute, so any working directory works) |
-| Tests | `python -m pytest tests` (19 tests, about 6 s) |
+| The game | `python src/main.py` |
+| Tests | `python -m pytest tests` (43 tests, about 10 s) |
 | Perft | `python src/perft_test.py` |
-| Bot vs bot | `python src/test_match.py` (v6 vs v4, 20 games) |
-| Bot vs Stockfish | `python src/bot_vs_stockfish.py <stockfish.exe> [white\|black] [depth]` |
+| Bot vs bot | `python src/match_manager.py --a v7 --b v6 --games 20 --depth 3 [--workers 4] [--openings openings/openings.txt] [--pgn out.pgn --csv out.csv --json out.json] [--show]` |
+| Quick v7 vs v6 | `python src/test_match.py` |
+| Bot vs Stockfish | `python src/bot_vs_stockfish.py --path <stockfish.exe> --games 10 --elo 1500` (or set `STOCKFISH_PATH`) |
+| Replay games | `python src/replay.py games/<file>.pgn` |
+
+### GUI controls
+
+| Input | Action |
+|---|---|
+| Drag a piece, or click it and then click the target | Move |
+| `U`, `Ctrl+Z` or the Undo button | Take back a move |
+| `F` or the Flip button | Flip the board |
+| `T` | Change the theme |
+| `S` or the Save button | Save the game as PGN to `games/` |
+| `R` | Restart the game |
+| `Esc` | Cancel a selection or promotion |
+| Resign / Menu buttons | Resign, or go back to the menu |
 
 ## 2. Module map
 
 | File | Role |
 |---|---|
-| `src/main.py` | pygame window and main loop. Home screen (PvP / vs bot), input handling, `BotWorker` (bot on a background thread), result overlay |
-| `src/game.py` | Rendering: board, pieces, last move, legal-move highlights, hover. Sounds and theme. `next_player` delegates to the board |
-| `src/board.py` | Rules engine: move generation, `square_attacked`, legality, make/unmake with full state history, `game_result`, FEN in and out |
-| `src/piece.py` | Piece classes with value and texture path |
-| `src/square.py`, `src/move.py` | Square and Move value objects |
-| `src/dragger.py` | Drag-and-drop state |
-| `src/textures.py` | Cached image loading |
-| `src/config.py`, `src/theme.py`, `src/color.py` | Four colour themes, font, sounds |
-| `src/const.py` | Screen and board sizes, `ASSETS_DIR` |
-| `src/sound.py` | Wrapper around `pygame.mixer.Sound` |
-| `src/random_bot.py` | Plays a random legal move |
-| `src/v1.py` to `src/v5_quiesence.py` | Historical bot versions, kept unchanged as baselines (they contain known eval bugs) |
-| `src/v6.py` | **Current bot:** negamax alpha-beta plus quiescence; material, PSTs and king safety |
-| `src/match_manager.py` | `MatchManager`: bot-vs-bot series runner |
-| `src/test_match.py` | Runs v6 vs v4 |
-| `src/perft_test.py` | Perft node counter (start position, depths 1–5) |
-| `src/bot_vs_stockfish.py` | v6 vs Stockfish |
-| `tests/test_rules.py` | pytest suite for the rules engine |
+| `src/main.py` | Window, setup menu, game flow, side panel, clocks, input |
+| `src/game.py` | Board rendering (flipping, highlights, check marker, promotion picker, captured pieces) |
+| `src/bot_worker.py` | Runs the bot in a separate process (`BotProcess`) |
+| `src/board.py` | Rules engine: move generation (pin-aware), attack tables, make/unmake, Zobrist keys, draw rules, FEN |
+| `src/notation.py` | SAN, UCI helpers, PGN export |
+| `src/piece.py`, `src/square.py`, `src/move.py` | Pieces, squares, moves (with promotion) |
+| `src/dragger.py`, `src/textures.py`, `src/config.py`, `src/theme.py`, `src/color.py`, `src/sound.py`, `src/const.py` | Drag state, image cache, themes, sounds, constants |
+| `src/v7.py` | **Current bot** (see section 3) |
+| `src/book.py` | Opening book (25 lines, 161 positions) |
+| `src/v6.py` | Previous bot (negamax + quiescence), kept as a baseline |
+| `src/v1.py` to `src/v5_quiesence.py`, `src/random_bot.py` | Historical baselines and a random mover |
+| `src/match_manager.py` | Bot-vs-bot series runner and its command line |
+| `src/stats.py` | Elo and margin, SPRT, opening diversity |
+| `src/stockfish_bot.py`, `src/bot_vs_stockfish.py` | UCI engine adapter and Stockfish series script |
+| `src/replay.py` | PGN replay viewer |
+| `src/perft_test.py`, `src/test_match.py` | Perft and quick-match scripts |
+| `openings/openings.txt` | 25-position opening suite |
+| `tests/test_rules.py`, `tests/test_tools.py`, `tests/fake_uci_engine.py` | Test suite and fake UCI engine |
 
 ## 3. What is implemented
 
-### Rules: complete except for underpromotion and three draw rules
-- All piece moves and captures, with a full legality check.
-- Castling with all the conditions: not in check, the path not attacked, king and rook unmoved and on their home squares.
-- En passant, tracked on the board, so it works in search too.
-- Promotion, always to a queen.
-- Checkmate and stalemate (`game_result()`).
-- Make/unmake that restores everything: pieces, castling flags, en passant square, clocks, last move.
-- FEN export and import, including the halfmove and fullmove counters.
-- **Validation:**
-  - perft is correct to depth 4 from the start position (197 281 nodes);
-  - Kiwipete and test positions 3–5 match (positions 4–5 and Kiwipete depth 3 are compared against python-chess, counting queen promotions only);
-  - in 15 random games, the legal moves match python-chess at every position.
+### Rules: complete
+- All the rules: castling (with every condition), en passant, promotion to any piece, checkmate, stalemate.
+- Draws by insufficient material, the fifty-move rule and threefold repetition.
+- Zobrist position keys and repetition history; FEN in and out.
+- **Validated** by:
+  - perft against published counts: the start position to depth 5 (4 865 609), Kiwipete, and positions 3, 4 and 5;
+  - move-by-move comparison with python-chess in random games;
+  - SAN compared against python-chess.
 
 ### GUI
-- Home screen: PvP, or vs bot (the human plays white; v6 plays black at depth 3).
-- Drag and drop with legal-move highlights, last-move highlight, hover outline, coordinates, 4 themes, and move and capture sounds.
-- The bot thinks on a background thread; the window keeps drawing at about 49 fps and shows "Bot is thinking...".
-- A result overlay for checkmate and stalemate.
+- **Setup menu:** PvP or vs bot, colour (White, Black or Random), difficulty (Easy, Medium or Hard), time control (none, 3+2, 5+0 or 10+5).
+- **Moving:** drag or click-to-move, legal-move highlights, last move, check marker, hover, board flipping, promotion picker.
+- **Side panel:** clocks, captured pieces and material lead, status line, SAN move list, and the Undo / Flip / Save / Resign / Menu buttons.
+- **Game end:** checkmate, stalemate, draws, resignation and time-outs, each with a result overlay.
+- **Bot:** runs in a separate process, so the window never stutters.
 
-### Engine (v6)
-- Negamax alpha-beta search; quiescence on captures, up to 4 plies deep.
-- Scores for checkmate (preferring the fastest mate) and stalemate.
-- MVV-LVA capture ordering.
-- Evaluation: material, piece-square tables, and king safety (pawn shield, open files, attackers near the king, exposure).
-- Speed: depth 3 from the start position in about 0.2 s, depth 4 in about 1.2 s.
-- Results: beat v4 4–0 and the random bot 2–0.
+### Engine (v7)
+- **Search:** iterative deepening with a time limit, principal variation search, a transposition table, check extension, null-move pruning, late move reductions, and repetition and fifty-move draw detection.
+- **Quiescence:** captures and promotions; every evasion when in check.
+- **Move ordering:** TT move, MVV-LVA, promotions, killer moves, history heuristic.
+- **Evaluation** (tapered between middlegame and endgame): material, piece-square tables, pawn structure (doubled, isolated, passed), bishop pair, mobility, rooks on open files, king safety.
+- **Extras:** opening book, optional randomness.
+- **Speed:** about 4 000 positions per second in pure Python; the Medium preset reaches depth 4 in about 2 s.
+- **Strength:** **5–1 against v6** at equal depth 3 (a small sample).
 
 ### Tooling
-- **`MatchManager`:** any two bots; random 4-ply openings, each played once with each colour assignment; draws by threefold repetition, the 50-move rule and a move cap; errors counted separately from draws; a termination reason for every game; timing; a summary table.
-- **Stockfish bridge:** path from an argument or environment variable; never loops; promotions are handled. It has not yet been tested with a real Stockfish binary.
-- **pytest:** a suite of 19 tests.
+- **Match manager:** paired random openings or an opening-suite file, parallel workers, live view, progress and ETA, PGN/CSV/JSON output, per-move timing and eval logging, Elo ± margin, SPRT, opening diversity, a termination reason for every game.
+- **Stockfish:** an adapter with Elo and skill limits, a series script and an Elo estimate. It's tested only with a fake UCI engine, because Stockfish isn't installed.
+- **Replay viewer** for PGN files.
+- **43 automated tests.**
 
-## 4. Known issues
+## 4. Known issues and limitations
 
-- Underpromotion isn't supported.
-- The GUI doesn't detect draws by the 50-move rule, repetition or insufficient material. The match manager handles the first two; nothing handles insufficient material yet.
-- The bot always plays the same move in the same position; there's no randomness.
-- v1–v5 still contain their original evaluation bugs; they are frozen baselines on purpose.
-- Bug-fix pass #1 hasn't been committed yet.
+- The P1 GUI was only tested headless; it hasn't been play-tested by hand yet.
+- Nothing has been run against a real Stockfish binary yet.
+- Undo doesn't give back clock time.
+- v7's strength is measured on only 6 games.
+- The engine is pure Python: about 4 000 positions per second, and perft depth 5 takes 63 s.
+- v1–v5 still contain their original evaluation bugs; they're frozen baselines on purpose.
 
 ## 5. What remains
 
 Summary only; see `TODO.md` for the details.
 
-- **Rules:** underpromotion; draws by the 50-move rule, repetition and insufficient material in `game_result()`; move generation without side effects.
-- **GUI:** colour and difficulty choice, promotion picker, check highlight, undo, click-to-move, move list, clocks, PGN/FEN, eval bar.
-- **Engine:** iterative deepening, transposition table, killer and history ordering, check handling in quiescence, pruning, tapered eval, pawn structure, mobility, opening book, refactor into shared modules.
-- **Match manager:** PGN, results file, Elo/SPRT, per-move timing and eval logging, parallel games.
-- **Stockfish:** strength limiting, series mode, test with a real binary, UCI front-end.
-- **Repo:** commit, README, `requirements.txt`, remove the `.import` files, package layout.
+- **P1:**
+  - play-test the GUI;
+  - test with a real Stockfish;
+  - measure and tune v7 over 100+ games;
+  - better time management.
+- **P2:**
+  - **Rules:** move generation without side effects.
+  - **GUI:** PGN/FEN loading, an eval bar, warming up the worker process.
+  - **Engine:** aspiration windows, SEE, futility pruning, refactoring into modules, endgame knowledge.
+  - **Match manager:** SPRT early stop.
+  - **Engine interface:** a UCI front-end.
+- **Repo:**
+  - write a README and `requirements.txt`;
+  - remove the Godot `.import` files;
+  - a package layout.
 
 ## 6. History
 
 | Date | Milestone |
 |---|---|
-| (earlier) | Commits `97cb689` move ordering, `ba76675` piece-square tables, `73c4ded` before king safety, `a50f9c9` match manager, `dd8309b` latest |
-| 2026-12-12 | Code review (`TODO.md`); bug-fix pass #1 (see `CHANGELOG.md`) |
+| (earlier) | `97cb689` move ordering, `ba76675` piece-square tables, `73c4ded` before king safety, `a50f9c9` match manager, `dd8309b` latest before the review |
+| 2026-12-12 | Code review (`TODO.md`); bug-fix pass #1, commit `84cd134` |
+| 2026-12-12 | P1 pass: underpromotion and draw rules, Zobrist hashing, faster move generation, v7 engine and book, new GUI, match tooling, Stockfish adapter (see `CHANGELOG.md`) |

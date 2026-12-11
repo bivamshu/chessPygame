@@ -10,7 +10,10 @@ class Square:
         self.alphacol = self.ALPHACOLS[col]
 
     def __eq__(self, other):
-        return self.row == other.row and self.col == other.col
+        return isinstance(other, Square) and self.row == other.row and self.col == other.col
+
+    def __hash__(self):
+        return hash((self.row, self.col))
 
     def has_piece(self):
         return self.piece != None
@@ -43,5 +46,4 @@ class Square:
 
     @staticmethod
     def get_alphacol(col):
-        ALPHACOLS = {0: 'a', 1: 'b', 2: 'c', 3: 'd', 4: 'e', 5: 'f', 6: 'g', 7: 'h'}
-        return ALPHACOLS[col]
+        return Square.ALPHACOLS[col]

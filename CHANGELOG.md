@@ -6,6 +6,153 @@ Related documents: [`PROJECT_STATE.md`](PROJECT_STATE.md) (what exists and what 
 
 ---
 
+## 2026-12-12: P1 pass (all P1 items from `TODO.md`)
+
+**How to verify:**
+- Run `python -m pytest tests` from the repo root. All 43 tests pass in about 10 s.
+- Run `python src/perft_test.py` from the repo root. Depth 5 now matches the published count: 4 865 609.
+
+### Rules engine: `src/board.py`, `src/move.py`, `src/square.py`
+
+- **P1-R1. Underpromotion.**
+  - `Move` has a new `promotion` field: None, `'queen'`, `'rook'`, `'bishop'` or `'knight'`.
+  - Move generation now produces all four promotion moves.
+  - `make_move` creates the chosen piece. The default is a queen, so callers that build moves without a promotion still work.
+  - `Move` gains `__hash__`, `uci()` and `__repr__`. Equality now also compares the promotion piece.
+  - `Square` gains `__hash__` and an `isinstance` check in `__eq__`. The duplicate `ALPHACOLS` was removed.
+  - *Verified:* perft matches the published numbers for position 4 (6 / 264 / 9 467, depth 1–3) and position 5 (44 / 1 486, depth 1–2), counting all four promotion pieces. The python-chess comparisons in the tests now include underpromotions.
+
+- **P1-R2. Draw rules.** `game_result(color)` now also returns `'insufficient material'`, `'fifty-move rule'` and `'threefold repetition'`.
+  - **Insufficient material:** K v K, K + one minor piece v K, or kings plus bishops that all stand on the same square colour.
+  - **Fifty-move rule:** `halfmove_clock >= 100`. Checkmate on the 100th half-move still counts as checkmate.
+  - **Repetition:** counted with Zobrist keys (see R3), looking back only since the last capture or pawn move.
+
+- **P1-R3. Zobrist hashing.**
+  - `piece_hash` is updated incrementally through a new `_put()` helper, which all of make/unmake now uses.
+  - `position_key()` combines the piece placement, the side to move, the castling rights and the en passant file. The en passant file counts only when a capture is actually possible, as FIDE's repetition rule requires.
+  - `next_turn()` adds the new position's key to `key_history`, and `prev_turn()` removes it.
+  - New `repetition_count()`.
+  - Used for: threefold repetition, the engine's transposition table, and draw detection inside the search.
+
+- **P1-R4. Null move for the engine:** new `make_null_move()` / `unmake_null_move()`.
+
+- **P1-R5. Faster move generation.** These were TODO P2 items, done now because the new engine needed the speed.
+  - **King squares are tracked** (`king_pos`, kept up to date by `_put`), so `find_king` no longer scans the board.
+  - **Precomputed attack tables:** `KNIGHT_TARGETS`, `KING_TARGETS`, `DIAG_RAYS` and `ORTH_RAYS` are built once per square, and `square_attacked` uses them.
+  - **Pin detection:** a new `pinned_squares(color)`. When the king isn't in check, `get_all_valid_moves` skips the make → in_check → unmake test for pieces that aren't pinned. King moves, en passant and every move while in check are still fully verified.
+  - *Result:* perft depth 5 runs in 63 s, and engine search is about 5× faster.
+
+### Notation: new `src/notation.py`
+
+- **P1-N1.** New functions:
+  - `san()`: standard algebraic notation, including disambiguation, castling, promotion, and `+`/`#`;
+  - `find_move()` (from UCI) and `move_from_coords()`;
+  - `pgn()`: export with FEN set-up support;
+  - `result_string()`.
+- *Verified:* SAN matches python-chess on 8 random 100-ply games, and the PGN output is read back by `chess.pgn` with no errors.
+
+### Engine: new `src/v7.py`, new `src/book.py`
+
+- **P1-E1. New bot v7.** v6 is kept unchanged as the baseline. v7 adds:
+  - **Search:**
+    - iterative deepening with a `time_limit`, stopping safely mid-iteration;
+    - principal variation search;
+    - a transposition table on the Zobrist keys, with mate scores adjusted by ply and a size cap;
+    - check extension;
+    - null-move pruning (R = 2; not used in check or without pieces);
+    - late move reductions (quiet moves from the 5th on, depth ≥ 3);
+    - draw scores for repetition and the fifty-move rule inside the search.
+  - **Quiescence:** searches captures and queen promotions. When in check it searches every evasion and can detect mate. Capped at 6 plies.
+  - **Move ordering:** the transposition-table move first, then MVV-LVA captures, promotions, two killer moves per ply, and the history heuristic.
+  - **Evaluation:** tapered by material phase between middlegame and endgame. Terms:
+    - separate endgame tables for pawns and the king;
+    - doubled and isolated pawns;
+    - passed pawns, with a bonus that grows with rank;
+    - bishop pair;
+    - mobility (pseudo-legal moves of N/B/R/Q);
+    - rooks on open and semi-open files;
+    - king safety in the middlegame only: pawn shield, open files, and enemy attacks on the king zone. The attacks are counted in the same loop as mobility, which removed 16 `square_attacked` calls from every evaluation.
+  - **Opening book:** `book.py` has 25 hand-written lines (Ruy Lopez, Italian, Sicilian, French, Caro-Kann, QGD, Slav, Indian defences, English, Réti) covering 161 positions. Lookups use the position key, so transpositions are found.
+  - **Randomness:** an optional `randomness` setting (in centipawns) picks randomly among root moves within that margin of the best.
+- *Verified:*
+  - Finds mate in 1, scholar's mate and the free queen, and plays the mate instead of stalemating.
+  - The evaluation is colour-symmetric (tested on a mirrored position).
+  - The time limit holds.
+  - In a depth-3 match against v6 (6 games, paired random openings), **v7 won 5–1**, all by checkmate. That's too few games for a reliable Elo figure; it's on the TODO list.
+
+### GUI: `src/main.py` (rewritten), `src/game.py` (rewritten), `src/const.py`, `src/textures.py`, new `src/bot_worker.py`
+
+- **P1-G1. Setup menu:** choose the mode (PvP or vs bot), your colour (White, Black or Random), the difficulty (Easy, Medium or Hard; see the presets in `main.py`) and the time control (none, 3+2, 5+0 or 10+5).
+- **P1-G2. Board flipping:** the board flips automatically when you play black, and `F` or the Flip button flips it any time. All drawing and mouse mapping go through `Game.to_screen` / `from_screen`.
+- **P1-G3. Promotion picker:** a 4-piece selector at the promotion square; Esc or clicking elsewhere cancels.
+- **P1-G4. Check indicator:** a red circle under the king in check, plus "check!" in the status line.
+- **P1-G5. Undo:** `U`, `Ctrl+Z` or the Undo button. Against the bot it takes back the bot's reply and your move; while the bot is thinking it takes back your last move. Any running search is cancelled.
+- **P1-G6. Click-to-move:** click a piece, then click its target. Dragging still works.
+- **P1-G7. Side panel** (the window is now 1120 × 800):
+  - player boxes with clocks, captured pieces and the material lead;
+  - a status line;
+  - a SAN move list;
+  - buttons: Undo, Flip, Save (PGN to `games/`), Resign, Menu.
+- **P1-G8. Clocks:** the side to move's clock runs, with the increment added after each move. Running out of time loses, or draws if the opponent can't possibly mate. Against a clock, the bot's thinking time is the smaller of its preset limit and `remaining/30 + 0.7·increment`.
+- **P1-G9. The bot runs in a separate process** (`bot_worker.BotProcess`, one persistent worker that keeps its transposition table between moves), so Python's GIL no longer slows the window down. Undo and new games terminate a running search.
+- **P1-G10. Bot errors are shown instead of looped:** a "no move" or crash shows "Bot error: …" in the status line and doesn't restart the search.
+- **Other changes:**
+  - draw results are shown, e.g. "Draw - threefold repetition";
+  - the overlay can be dismissed to view the final position;
+  - the FEN debug prints are now behind `const.DEBUG` (a TODO P2 item);
+  - new `textures.load_scaled()` for the small captured-piece icons.
+- *Verified:* a headless smoke test (SDL dummy drivers) covered the bot playing white with the board flipped, the clock with increment, click-to-move, undo, castling by drag, underpromotion through the picker, saving a PGN, checkmate, threefold repetition and the home screen.
+
+### Match manager: `src/match_manager.py` (rewritten), new `src/stats.py`, `src/random_bot.py`, `src/test_match.py`
+
+- **P1-M1. Command line:** `--a/--b` (v1–v7, random, stockfish), `--a-arg/--b-arg key=value`, `--games`, `--depth`, `--max-moves`, `--opening-plies`, `--openings`, `--seed`, `--workers`, `--show`, `--log-eval`, `--pgn`, `--csv`, `--json`.
+- **P1-M2. Progress:** each finished game prints a line with the percentage done, the running W/D/L, the elapsed time and an ETA.
+- **P1-M3. PGN for every game** (SAN, with FEN headers when the game starts from a set-up position).
+- **P1-M4. Opening suite:** `--openings FILE` takes one FEN or EPD per line. `openings/openings.txt` holds 25 positions taken from the book lines at 8 plies. Without a file, each pair of games starts from a seeded random opening.
+- **P1-M5. Live view:** `--show` opens a pygame window that follows the game being played.
+- **P1-M6. Results to CSV** (one row per game) **and JSON** (summary plus full game records).
+- **P1-M7. Timing:** each move is timed, and the summary shows the average time per move for each bot.
+- **P1-M8. Eval logging:** `--log-eval` stores each bot's eval per move in the JSON. Bots without `return_eval` are handled.
+- **P1-M9. Statistics** (`stats.py`):
+  - Elo difference with a 95% margin;
+  - SPRT log-likelihood ratio with an accept/continue decision (H0 = 0 Elo, H1 = +10 Elo, α = β = 0.05);
+  - opening diversity: distinct first-10-ply sequences.
+- **P1-M10. Replay viewer:** new `src/replay.py` plays back any PGN (from the GUI or the match manager). Arrow keys step through moves and games, `F` flips the board.
+- **P1-M11. Parallel games:** `--workers N` (ProcessPoolExecutor). Each game is a plain task dict handled by the top-level `play_single_game`.
+- **Other changes:**
+  - `RandomBot` now accepts `depth` / `return_eval`, so it can be used in series;
+  - `test_match.py` now runs v7 vs v6.
+
+### Stockfish: new `src/stockfish_bot.py`, `src/bot_vs_stockfish.py` (rewritten), new `tests/fake_uci_engine.py`
+
+- **P1-S1. Strength limiting:** `StockfishBot` wraps any UCI engine with the bot interface. Options are `elo` (UCI_LimitStrength + UCI_Elo), `skill` (Skill Level), `movetime` and `engine_depth`.
+- **P1-S2. Series mode:** `bot_vs_stockfish.py` runs a MatchManager series with alternating colours. It accepts `--games`, `--elo`, `--skill`, `--workers`, `--pgn`, `--csv` and `--json`, and prints an Elo estimate when `--elo` is given.
+- **Not done:** testing against a real Stockfish binary. Stockfish isn't installed here, so the integration is tested with `tests/fake_uci_engine.py`, a UCI engine that plays random legal moves and declares the same options.
+
+### Tests
+
+- **P1-T1.** `tests/test_rules.py` (+11 tests):
+  - perft for positions 4 and 5;
+  - full-promotion comparison against python-chess;
+  - Zobrist hash consistency;
+  - underpromotion;
+  - insufficient material, the fifty-move rule and threefold repetition;
+  - transposition keys;
+  - SAN against python-chess.
+- **P1-T2.** New `tests/test_tools.py` (13 tests):
+  - v7 tactics, time limit and eval symmetry;
+  - the opening book;
+  - Elo, SPRT and diversity calculations;
+  - a PGN round trip;
+  - the match manager with the fake engine (PGN/CSV/JSON output);
+  - the match manager with an openings file and 2 workers.
+
+### Repo
+
+- **P1-X1.** `.gitignore` now lists `games/` (saved games). Added the `openings/` folder.
+
+---
+
 ## 2026-12-12: Bug-fix pass #1
 
 **How to verify the whole pass:**
