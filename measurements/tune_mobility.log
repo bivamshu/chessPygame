@@ -1,0 +1,119 @@
+v7-mobility vs v7 - 100 games, depth 3, 12 workers
+------------------------------------------------------------------------
+[  1/100  1.0%] Game 1: v7-mobility (W) vs v7 (B): white wins by checkmate in 77 plies, 106.6s | v7-mobility +1 =0 -0 | elapsed 108s, ETA 10686s
+[  2/100  2.0%] Game 11: v7-mobility (W) vs v7 (B): white wins by checkmate in 137 plies, 122.2s | v7-mobility +2 =0 -0 | elapsed 128s, ETA 6270s
+[  3/100  3.0%] Game 2: v7 (W) vs v7-mobility (B): black wins by checkmate in 88 plies, 158.2s | v7-mobility +3 =0 -0 | elapsed 160s, ETA 5159s
+[  4/100  4.0%] Game 3: v7-mobility (W) vs v7 (B): white wins by checkmate in 125 plies, 161.4s | v7-mobility +4 =0 -0 | elapsed 163s, ETA 3919s
+[  5/100  5.0%] Game 5: v7-mobility (W) vs v7 (B): draw by threefold repetition in 64 plies, 170.6s | v7-mobility +4 =1 -0 | elapsed 173s, ETA 3292s
+[  6/100  6.0%] Game 8: v7 (W) vs v7-mobility (B): black wins by checkmate in 62 plies, 175.2s | v7-mobility +5 =1 -0 | elapsed 180s, ETA 2813s
+[  7/100  7.0%] Game 4: v7 (W) vs v7-mobility (B): draw by move cap in 200 plies, 182.6s | v7-mobility +5 =2 -0 | elapsed 185s, ETA 2458s
+[  8/100  8.0%] Game 12: v7 (W) vs v7-mobility (B): white wins by checkmate in 151 plies, 204.3s | v7-mobility +5 =2 -1 | elapsed 210s, ETA 2418s
+[  9/100  9.0%] Game 9: v7-mobility (W) vs v7 (B): draw by insufficient material in 168 plies, 216.5s | v7-mobility +5 =3 -1 | elapsed 221s, ETA 2238s
+[ 10/100 10.0%] Game 7: v7-mobility (W) vs v7 (B): black wins by checkmate in 100 plies, 221.0s | v7-mobility +5 =3 -2 | elapsed 225s, ETA 2022s
+[ 11/100 11.0%] Game 6: v7 (W) vs v7-mobility (B): white wins by checkmate in 125 plies, 222.8s | v7-mobility +5 =3 -3 | elapsed 226s, ETA 1828s
+[ 12/100 12.0%] Game 15: v7-mobility (W) vs v7 (B): draw by threefold repetition in 78 plies, 68.6s | v7-mobility +5 =4 -3 | elapsed 228s, ETA 1673s
+[ 13/100 13.0%] Game 14: v7 (W) vs v7-mobility (B): white wins by checkmate in 129 plies, 133.1s | v7-mobility +5 =4 -4 | elapsed 261s, ETA 1747s
+[ 14/100 14.0%] Game 17: v7-mobility (W) vs v7 (B): white wins by checkmate in 57 plies, 96.5s | v7-mobility +6 =4 -4 | elapsed 270s, ETA 1657s
+[ 15/100 15.0%] Game 24: v7 (W) vs v7-mobility (B): black wins by checkmate in 98 plies, 53.5s | v7-mobility +7 =4 -4 | elapsed 282s, ETA 1597s
+[ 16/100 16.0%] Game 22: v7 (W) vs v7-mobility (B): draw by threefold repetition in 144 plies, 69.0s | v7-mobility +7 =5 -4 | elapsed 294s, ETA 1541s
+[ 17/100 17.0%] Game 21: v7-mobility (W) vs v7 (B): white wins by checkmate in 81 plies, 76.9s | v7-mobility +8 =5 -4 | elapsed 298s, ETA 1456s
+[ 18/100 18.0%] Game 23: v7-mobility (W) vs v7 (B): black wins by checkmate in 72 plies, 74.5s | v7-mobility +8 =5 -5 | elapsed 300s, ETA 1369s
+[ 19/100 19.0%] Game 18: v7 (W) vs v7-mobility (B): white wins by checkmate in 89 plies, 129.0s | v7-mobility +8 =5 -6 | elapsed 309s, ETA 1316s
+[ 20/100 20.0%] Game 19: v7-mobility (W) vs v7 (B): white wins by checkmate in 105 plies, 163.0s | v7-mobility +9 =5 -6 | elapsed 348s, ETA 1392s
+[ 21/100 21.0%] Game 10: v7 (W) vs v7-mobility (B): draw by move cap in 200 plies, 351.4s | v7-mobility +9 =6 -6 | elapsed 357s, ETA 1342s
+[ 22/100 22.0%] Game 13: v7-mobility (W) vs v7 (B): draw by insufficient material in 181 plies, 249.8s | v7-mobility +9 =7 -6 | elapsed 358s, ETA 1268s
+[ 23/100 23.0%] Game 31: v7-mobility (W) vs v7 (B): white wins by checkmate in 45 plies, 66.9s | v7-mobility +10 =7 -6 | elapsed 376s, ETA 1257s
+[ 24/100 24.0%] Game 32: v7 (W) vs v7-mobility (B): draw by threefold repetition in 43 plies, 41.2s | v7-mobility +10 =8 -6 | elapsed 389s, ETA 1232s
+[ 25/100 25.0%] Game 27: v7-mobility (W) vs v7 (B): white wins by checkmate in 131 plies, 109.8s | v7-mobility +11 =8 -6 | elapsed 392s, ETA 1175s
+[ 26/100 26.0%] Game 26: v7 (W) vs v7-mobility (B): draw by move cap in 200 plies, 122.7s | v7-mobility +11 =9 -6 | elapsed 392s, ETA 1117s
+[ 27/100 27.0%] Game 25: v7-mobility (W) vs v7 (B): draw by move cap in 200 plies, 132.4s | v7-mobility +11 =10 -6 | elapsed 393s, ETA 1064s
+[ 28/100 28.0%] Game 20: v7 (W) vs v7-mobility (B): draw by threefold repetition in 106 plies, 186.2s | v7-mobility +11 =11 -6 | elapsed 396s, ETA 1019s
+[ 29/100 29.0%] Game 16: v7 (W) vs v7-mobility (B): white wins by checkmate in 141 plies, 245.7s | v7-mobility +11 =11 -7 | elapsed 409s, ETA 1001s
+[ 30/100 30.0%] Game 34: v7 (W) vs v7-mobility (B): white wins by checkmate in 113 plies, 58.4s | v7-mobility +11 =11 -8 | elapsed 416s, ETA 971s
+[ 31/100 31.0%] Game 30: v7 (W) vs v7-mobility (B): draw by insufficient material in 181 plies, 116.7s | v7-mobility +11 =12 -8 | elapsed 417s, ETA 928s
+[ 32/100 32.0%] Game 33: v7-mobility (W) vs v7 (B): white wins by checkmate in 119 plies, 61.2s | v7-mobility +12 =12 -8 | elapsed 418s, ETA 888s
+[ 33/100 33.0%] Game 36: v7 (W) vs v7-mobility (B): black wins by checkmate in 108 plies, 61.1s | v7-mobility +13 =12 -8 | elapsed 450s, ETA 914s
+[ 34/100 34.0%] Game 35: v7-mobility (W) vs v7 (B): black wins by checkmate in 136 plies, 78.8s | v7-mobility +13 =12 -9 | elapsed 454s, ETA 882s
+[ 35/100 35.0%] Game 38: v7 (W) vs v7-mobility (B): white wins by checkmate in 105 plies, 68.8s | v7-mobility +13 =12 -10 | elapsed 461s, ETA 857s
+[ 36/100 36.0%] Game 41: v7-mobility (W) vs v7 (B): black wins by checkmate in 126 plies, 72.0s | v7-mobility +13 =12 -11 | elapsed 481s, ETA 855s
+[ 37/100 37.0%] Game 37: v7-mobility (W) vs v7 (B): black wins by checkmate in 148 plies, 92.4s | v7-mobility +13 =12 -12 | elapsed 484s, ETA 824s
+[ 38/100 38.0%] Game 28: v7 (W) vs v7-mobility (B): black wins by checkmate in 106 plies, 206.5s | v7-mobility +14 =12 -12 | elapsed 500s, ETA 816s
+[ 39/100 39.0%] Game 39: v7-mobility (W) vs v7 (B): draw by insufficient material in 137 plies, 114.6s | v7-mobility +14 =13 -12 | elapsed 508s, ETA 795s
+[ 40/100 40.0%] Game 43: v7-mobility (W) vs v7 (B): black wins by checkmate in 112 plies, 103.3s | v7-mobility +14 =13 -13 | elapsed 520s, ETA 781s
+[ 41/100 41.0%] Game 42: v7 (W) vs v7-mobility (B): black wins by checkmate in 134 plies, 105.9s | v7-mobility +15 =13 -13 | elapsed 522s, ETA 751s
+[ 42/100 42.0%] Game 29: v7-mobility (W) vs v7 (B): black wins by checkmate in 164 plies, 224.8s | v7-mobility +15 =13 -14 | elapsed 523s, ETA 722s
+[ 43/100 43.0%] Game 45: v7-mobility (W) vs v7 (B): black wins by checkmate in 106 plies, 82.2s | v7-mobility +15 =13 -15 | elapsed 532s, ETA 706s
+[ 44/100 44.0%] Game 40: v7 (W) vs v7-mobility (B): white wins by checkmate in 129 plies, 151.8s | v7-mobility +15 =13 -16 | elapsed 548s, ETA 698s
+[ 45/100 45.0%] Game 44: v7 (W) vs v7-mobility (B): black wins by checkmate in 100 plies, 140.2s | v7-mobility +16 =13 -16 | elapsed 558s, ETA 682s
+[ 46/100 46.0%] Game 46: v7 (W) vs v7-mobility (B): white wins by checkmate in 121 plies, 118.4s | v7-mobility +16 =13 -17 | elapsed 573s, ETA 672s
+[ 47/100 47.0%] Game 48: v7 (W) vs v7-mobility (B): white wins by checkmate in 61 plies, 122.3s | v7-mobility +16 =13 -18 | elapsed 603s, ETA 680s
+[ 48/100 48.0%] Game 51: v7-mobility (W) vs v7 (B): white wins by checkmate in 115 plies, 98.5s | v7-mobility +17 =13 -18 | elapsed 607s, ETA 657s
+[ 49/100 49.0%] Game 50: v7 (W) vs v7-mobility (B): white wins by checkmate in 133 plies, 112.6s | v7-mobility +17 =13 -19 | elapsed 613s, ETA 638s
+[ 50/100 50.0%] Game 47: v7-mobility (W) vs v7 (B): white wins by checkmate in 129 plies, 153.3s | v7-mobility +18 =13 -19 | elapsed 615s, ETA 615s
+[ 51/100 51.0%] Game 49: v7-mobility (W) vs v7 (B): black wins by checkmate in 184 plies, 139.8s | v7-mobility +18 =13 -20 | elapsed 624s, ETA 599s
+[ 52/100 52.0%] Game 54: v7 (W) vs v7-mobility (B): white wins by checkmate in 77 plies, 102.3s | v7-mobility +18 =13 -21 | elapsed 625s, ETA 577s
+[ 53/100 53.0%] Game 56: v7 (W) vs v7-mobility (B): black wins by checkmate in 128 plies, 93.4s | v7-mobility +19 =13 -21 | elapsed 642s, ETA 569s
+[ 54/100 54.0%] Game 58: v7 (W) vs v7-mobility (B): black wins by checkmate in 68 plies, 161.8s | v7-mobility +20 =13 -21 | elapsed 735s, ETA 626s
+[ 55/100 55.0%] Game 53: v7-mobility (W) vs v7 (B): black wins by checkmate in 134 plies, 221.2s | v7-mobility +20 =13 -22 | elapsed 743s, ETA 608s
+[ 56/100 56.0%] Game 59: v7-mobility (W) vs v7 (B): black wins by checkmate in 152 plies, 145.9s | v7-mobility +20 =13 -23 | elapsed 749s, ETA 589s
+[ 57/100 57.0%] Game 57: v7-mobility (W) vs v7 (B): black wins by checkmate in 78 plies, 195.9s | v7-mobility +20 =13 -24 | elapsed 754s, ETA 569s
+[ 58/100 58.0%] Game 60: v7 (W) vs v7-mobility (B): black wins by checkmate in 122 plies, 148.7s | v7-mobility +21 =13 -24 | elapsed 755s, ETA 547s
+[ 59/100 59.0%] Game 63: v7-mobility (W) vs v7 (B): black wins by checkmate in 56 plies, 135.5s | v7-mobility +21 =13 -25 | elapsed 759s, ETA 528s
+[ 60/100 60.0%] Game 62: v7 (W) vs v7-mobility (B): white wins by checkmate in 109 plies, 152.0s | v7-mobility +21 =13 -26 | elapsed 767s, ETA 511s
+[ 61/100 61.0%] Game 55: v7-mobility (W) vs v7 (B): draw by insufficient material in 138 plies, 245.5s | v7-mobility +21 =14 -26 | elapsed 778s, ETA 497s
+[ 62/100 62.0%] Game 52: v7 (W) vs v7-mobility (B): black wins by checkmate in 66 plies, 262.4s | v7-mobility +22 =14 -26 | elapsed 783s, ETA 480s
+[ 63/100 63.0%] Game 65: v7-mobility (W) vs v7 (B): black wins by checkmate in 100 plies, 143.7s | v7-mobility +22 =14 -27 | elapsed 785s, ETA 461s
+[ 64/100 64.0%] Game 61: v7-mobility (W) vs v7 (B): draw by move cap in 200 plies, 179.5s | v7-mobility +22 =15 -27 | elapsed 792s, ETA 446s
+[ 65/100 65.0%] Game 66: v7 (W) vs v7-mobility (B): white wins by checkmate in 129 plies, 60.0s | v7-mobility +22 =15 -28 | elapsed 795s, ETA 428s
+[ 66/100 66.0%] Game 64: v7 (W) vs v7-mobility (B): black wins by checkmate in 102 plies, 170.4s | v7-mobility +23 =15 -28 | elapsed 796s, ETA 410s
+[ 67/100 67.0%] Game 70: v7 (W) vs v7-mobility (B): white wins by checkmate in 69 plies, 56.6s | v7-mobility +23 =15 -29 | elapsed 812s, ETA 400s
+[ 68/100 68.0%] Game 74: v7 (W) vs v7-mobility (B): black wins by checkmate in 76 plies, 45.2s | v7-mobility +24 =15 -29 | elapsed 828s, ETA 390s
+[ 69/100 69.0%] Game 68: v7 (W) vs v7-mobility (B): white wins by checkmate in 141 plies, 85.4s | v7-mobility +24 =15 -30 | elapsed 835s, ETA 375s
+[ 70/100 70.0%] Game 75: v7-mobility (W) vs v7 (B): black wins by checkmate in 96 plies, 56.6s | v7-mobility +24 =15 -31 | elapsed 842s, ETA 361s
+[ 71/100 71.0%] Game 67: v7-mobility (W) vs v7 (B): black wins by checkmate in 128 plies, 100.8s | v7-mobility +24 =15 -32 | elapsed 844s, ETA 345s
+[ 72/100 72.0%] Game 78: v7 (W) vs v7-mobility (B): white wins by checkmate in 91 plies, 62.1s | v7-mobility +24 =15 -33 | elapsed 858s, ETA 334s
+[ 73/100 73.0%] Game 72: v7 (W) vs v7-mobility (B): white wins by checkmate in 125 plies, 101.0s | v7-mobility +24 =15 -34 | elapsed 868s, ETA 321s
+[ 74/100 74.0%] Game 69: v7-mobility (W) vs v7 (B): draw by move cap in 200 plies, 114.7s | v7-mobility +24 =16 -34 | elapsed 869s, ETA 305s
+[ 75/100 75.0%] Game 71: v7-mobility (W) vs v7 (B): black wins by checkmate in 120 plies, 116.1s | v7-mobility +24 =16 -35 | elapsed 875s, ETA 292s
+[ 76/100 76.0%] Game 79: v7-mobility (W) vs v7 (B): black wins by checkmate in 138 plies, 70.3s | v7-mobility +24 =16 -36 | elapsed 882s, ETA 279s
+[ 77/100 77.0%] Game 82: v7 (W) vs v7-mobility (B): black wins by checkmate in 116 plies, 42.2s | v7-mobility +25 =16 -36 | elapsed 884s, ETA 264s
+[ 78/100 78.0%] Game 83: v7-mobility (W) vs v7 (B): black wins by checkmate in 92 plies, 42.3s | v7-mobility +25 =16 -37 | elapsed 886s, ETA 250s
+[ 79/100 79.0%] Game 77: v7-mobility (W) vs v7 (B): white wins by checkmate in 83 plies, 92.0s | v7-mobility +26 =16 -37 | elapsed 887s, ETA 236s
+[ 80/100 80.0%] Game 80: v7 (W) vs v7-mobility (B): black wins by checkmate in 74 plies, 74.6s | v7-mobility +27 =16 -37 | elapsed 903s, ETA 226s
+[ 81/100 81.0%] Game 73: v7-mobility (W) vs v7 (B): white wins by checkmate in 117 plies, 128.4s | v7-mobility +28 =16 -37 | elapsed 906s, ETA 213s
+[ 82/100 82.0%] Game 84: v7 (W) vs v7-mobility (B): black wins by checkmate in 82 plies, 53.0s | v7-mobility +29 =16 -37 | elapsed 911s, ETA 200s
+[ 83/100 83.0%] Game 81: v7-mobility (W) vs v7 (B): white wins by checkmate in 63 plies, 81.1s | v7-mobility +30 =16 -37 | elapsed 916s, ETA 188s
+[ 84/100 84.0%] Game 86: v7 (W) vs v7-mobility (B): white wins by checkmate in 75 plies, 47.4s | v7-mobility +30 =16 -38 | elapsed 916s, ETA 175s
+[ 85/100 85.0%] Game 85: v7-mobility (W) vs v7 (B): white wins by checkmate in 57 plies, 56.0s | v7-mobility +31 =16 -38 | elapsed 924s, ETA 163s
+[ 86/100 86.0%] Game 89: v7-mobility (W) vs v7 (B): black wins by checkmate in 42 plies, 46.7s | v7-mobility +31 =16 -39 | elapsed 931s, ETA 152s
+[ 87/100 87.0%] Game 90: v7 (W) vs v7-mobility (B): draw by move cap in 200 plies, 131.3s | v7-mobility +31 =17 -39 | elapsed 1018s, ETA 152s
+[ 88/100 88.0%] Game 76: v7 (W) vs v7-mobility (B): black wins by checkmate in 146 plies, 314.6s | v7-mobility +32 =17 -39 | elapsed 1107s, ETA 151s
+[ 89/100 89.0%] Game 96: v7 (W) vs v7-mobility (B): black wins by checkmate in 168 plies, 193.6s | v7-mobility +33 =17 -39 | elapsed 1110s, ETA 137s
+[ 90/100 90.0%] Game 92: v7 (W) vs v7-mobility (B): white wins by checkmate in 75 plies, 212.0s | v7-mobility +33 =17 -40 | elapsed 1115s, ETA 124s
+[ 91/100 91.0%] Game 91: v7-mobility (W) vs v7 (B): black wins by checkmate in 134 plies, 237.8s | v7-mobility +33 =17 -41 | elapsed 1124s, ETA 111s
+[ 92/100 92.0%] Game 88: v7 (W) vs v7-mobility (B): white wins by checkmate in 99 plies, 280.9s | v7-mobility +33 =17 -42 | elapsed 1163s, ETA 101s
+[ 93/100 93.0%] Game 94: v7 (W) vs v7-mobility (B): black wins by checkmate in 126 plies, 254.7s | v7-mobility +34 =17 -42 | elapsed 1166s, ETA 88s
+[ 94/100 94.0%] Game 97: v7-mobility (W) vs v7 (B): black wins by checkmate in 148 plies, 247.1s | v7-mobility +34 =17 -43 | elapsed 1171s, ETA 75s
+[ 95/100 95.0%] Game 87: v7-mobility (W) vs v7 (B): white wins by checkmate in 137 plies, 307.1s | v7-mobility +35 =17 -43 | elapsed 1182s, ETA 62s
+[ 96/100 96.0%] Game 95: v7-mobility (W) vs v7 (B): draw by move cap in 200 plies, 285.2s | v7-mobility +35 =18 -43 | elapsed 1201s, ETA 50s
+[ 97/100 97.0%] Game 98: v7 (W) vs v7-mobility (B): white wins by checkmate in 63 plies, 322.4s | v7-mobility +35 =18 -44 | elapsed 1253s, ETA 39s
+[ 98/100 98.0%] Game 99: v7-mobility (W) vs v7 (B): white wins by checkmate in 113 plies, 270.4s | v7-mobility +36 =18 -44 | elapsed 1288s, ETA 26s
+[ 99/100 99.0%] Game 93: v7-mobility (W) vs v7 (B): white wins by checkmate in 131 plies, 499.1s | v7-mobility +37 =18 -44 | elapsed 1406s, ETA 14s
+[100/100 100.0%] Game 100: v7 (W) vs v7-mobility (B): black wins by checkmate in 116 plies, 417.1s | v7-mobility +38 =18 -44 | elapsed 1524s, ETA 0s
+
+========================================================================
+FINAL RESULTS
+========================================================================
+                           games    share   avg move time
+v7-mobility wins              38    38.0%           1.28s
+v7 wins                       44    44.0%           1.23s
+draws                         18    18.0%                
+errors                         0
+
+Score of v7-mobility: 47.0/100
+Elo difference: -21 +/- 62 (95%)
+SPRT [0, 10] llr -0.26 (bounds -2.94, 2.94): continue
+Opening diversity (first 10 plies): 94 distinct / 100 games (94%)
+Terminations: checkmate: 82, move cap: 8, threefold repetition: 5, insufficient material: 5
+Total time: 1524s
+CSV saved to ../measurements/tune_mobility.csv

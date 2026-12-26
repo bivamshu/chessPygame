@@ -1,0 +1,168 @@
+v8 vs v8-no-see - 200 games, depth 30, 12 workers
+------------------------------------------------------------------------
+[  1/200  0.5%] Game 8: v8-no-see (W) vs v8 (B): black wins by checkmate in 24 plies, 5.6s | v8 +1 =0 -0 | elapsed 6s, ETA 1255s
+[  2/200  1.0%] Game 3: v8 (W) vs v8-no-see (B): white wins by checkmate in 75 plies, 17.2s | v8 +2 =0 -0 | elapsed 18s, ETA 1750s
+[  3/200  1.5%] Game 4: v8-no-see (W) vs v8 (B): black wins by checkmate in 80 plies, 20.4s | v8 +3 =0 -0 | elapsed 21s, ETA 1373s
+[  4/200  2.0%] Game 6: v8-no-see (W) vs v8 (B): black wins by checkmate in 90 plies, 21.3s | v8 +4 =0 -0 | elapsed 22s, ETA 1072s
+[  5/200  2.5%] Game 9: v8 (W) vs v8-no-see (B): black wins by checkmate in 86 plies, 21.2s | v8 +4 =0 -1 | elapsed 22s, ETA 861s
+[  6/200  3.0%] Game 11: v8 (W) vs v8-no-see (B): white wins by checkmate in 91 plies, 22.0s | v8 +5 =0 -1 | elapsed 23s, ETA 752s
+[  7/200  3.5%] Game 1: v8 (W) vs v8-no-see (B): draw by threefold repetition in 110 plies, 26.1s | v8 +5 =1 -1 | elapsed 26s, ETA 728s
+[  8/200  4.0%] Game 5: v8 (W) vs v8-no-see (B): black wins by checkmate in 118 plies, 28.4s | v8 +5 =1 -2 | elapsed 29s, ETA 694s
+[  9/200  4.5%] Game 2: v8-no-see (W) vs v8 (B): black wins by checkmate in 120 plies, 28.8s | v8 +6 =1 -2 | elapsed 29s, ETA 619s
+[ 10/200  5.0%] Game 7: v8 (W) vs v8-no-see (B): white wins by checkmate in 117 plies, 28.9s | v8 +7 =1 -2 | elapsed 30s, ETA 563s
+[ 11/200  5.5%] Game 10: v8-no-see (W) vs v8 (B): black wins by checkmate in 114 plies, 28.8s | v8 +8 =1 -2 | elapsed 30s, ETA 514s
+[ 12/200  6.0%] Game 13: v8 (W) vs v8-no-see (B): black wins by checkmate in 120 plies, 27.6s | v8 +8 =1 -3 | elapsed 34s, ETA 532s
+[ 13/200  6.5%] Game 14: v8-no-see (W) vs v8 (B): black wins by checkmate in 88 plies, 20.9s | v8 +9 =1 -3 | elapsed 39s, ETA 555s
+[ 14/200  7.0%] Game 18: v8-no-see (W) vs v8 (B): black wins by checkmate in 74 plies, 18.9s | v8 +10 =1 -3 | elapsed 42s, ETA 561s
+[ 15/200  7.5%] Game 15: v8 (W) vs v8-no-see (B): black wins by checkmate in 94 plies, 24.0s | v8 +10 =1 -4 | elapsed 45s, ETA 554s
+[ 16/200  8.0%] Game 16: v8-no-see (W) vs v8 (B): draw by threefold repetition in 107 plies, 24.2s | v8 +10 =2 -4 | elapsed 46s, ETA 530s
+[ 17/200  8.5%] Game 22: v8-no-see (W) vs v8 (B): draw by threefold repetition in 70 plies, 18.7s | v8 +10 =3 -4 | elapsed 48s, ETA 520s
+[ 18/200  9.0%] Game 23: v8 (W) vs v8-no-see (B): white wins by checkmate in 81 plies, 18.7s | v8 +11 =3 -4 | elapsed 49s, ETA 492s
+[ 19/200  9.5%] Game 12: v8-no-see (W) vs v8 (B): draw by move cap in 200 plies, 49.4s | v8 +11 =4 -4 | elapsed 51s, ETA 483s
+[ 20/200 10.0%] Game 19: v8 (W) vs v8-no-see (B): white wins by checkmate in 97 plies, 24.8s | v8 +12 =4 -4 | elapsed 51s, ETA 461s
+[ 21/200 10.5%] Game 17: v8 (W) vs v8-no-see (B): white wins by checkmate in 121 plies, 29.3s | v8 +13 =4 -4 | elapsed 51s, ETA 439s
+[ 22/200 11.0%] Game 20: v8-no-see (W) vs v8 (B): black wins by checkmate in 112 plies, 29.7s | v8 +14 =4 -4 | elapsed 59s, ETA 474s
+[ 23/200 11.5%] Game 21: v8 (W) vs v8-no-see (B): draw by insufficient material in 126 plies, 31.2s | v8 +14 =5 -4 | elapsed 60s, ETA 465s
+[ 24/200 12.0%] Game 29: v8 (W) vs v8-no-see (B): black wins by checkmate in 48 plies, 12.9s | v8 +14 =5 -5 | elapsed 61s, ETA 449s
+[ 25/200 12.5%] Game 24: v8-no-see (W) vs v8 (B): black wins by checkmate in 122 plies, 30.1s | v8 +15 =5 -5 | elapsed 64s, ETA 449s
+[ 26/200 13.0%] Game 27: v8 (W) vs v8-no-see (B): white wins by checkmate in 83 plies, 21.5s | v8 +16 =5 -5 | elapsed 66s, ETA 444s
+[ 27/200 13.5%] Game 32: v8-no-see (W) vs v8 (B): white wins by checkmate in 71 plies, 15.3s | v8 +16 =5 -6 | elapsed 67s, ETA 427s
+[ 28/200 14.0%] Game 25: v8 (W) vs v8-no-see (B): white wins by checkmate in 133 plies, 32.0s | v8 +17 =5 -6 | elapsed 71s, ETA 433s
+[ 29/200 14.5%] Game 31: v8 (W) vs v8-no-see (B): white wins by checkmate in 83 plies, 19.9s | v8 +18 =5 -6 | elapsed 71s, ETA 417s
+[ 30/200 15.0%] Game 28: v8-no-see (W) vs v8 (B): white wins by checkmate in 129 plies, 28.8s | v8 +18 =5 -7 | elapsed 75s, ETA 425s
+[ 31/200 15.5%] Game 34: v8-no-see (W) vs v8 (B): black wins by checkmate in 66 plies, 17.2s | v8 +19 =5 -7 | elapsed 76s, ETA 414s
+[ 32/200 16.0%] Game 30: v8-no-see (W) vs v8 (B): black wins by checkmate in 128 plies, 28.8s | v8 +20 =5 -7 | elapsed 77s, ETA 407s
+[ 33/200 16.5%] Game 33: v8 (W) vs v8-no-see (B): draw by insufficient material in 125 plies, 28.8s | v8 +20 =6 -7 | elapsed 80s, ETA 406s
+[ 34/200 17.0%] Game 26: v8-no-see (W) vs v8 (B): white wins by checkmate in 155 plies, 39.1s | v8 +20 =6 -8 | elapsed 81s, ETA 398s
+[ 35/200 17.5%] Game 36: v8-no-see (W) vs v8 (B): black wins by checkmate in 96 plies, 23.1s | v8 +21 =6 -8 | elapsed 84s, ETA 397s
+[ 36/200 18.0%] Game 38: v8-no-see (W) vs v8 (B): black wins by checkmate in 80 plies, 18.4s | v8 +22 =6 -8 | elapsed 85s, ETA 386s
+[ 37/200 18.5%] Game 39: v8 (W) vs v8-no-see (B): black wins by checkmate in 100 plies, 22.5s | v8 +22 =6 -9 | elapsed 89s, ETA 392s
+[ 38/200 19.0%] Game 37: v8 (W) vs v8-no-see (B): white wins by checkmate in 105 plies, 26.6s | v8 +23 =6 -9 | elapsed 91s, ETA 387s
+[ 39/200 19.5%] Game 43: v8 (W) vs v8-no-see (B): white wins by checkmate in 77 plies, 20.5s | v8 +24 =6 -9 | elapsed 96s, ETA 398s
+[ 40/200 20.0%] Game 46: v8-no-see (W) vs v8 (B): white wins by checkmate in 77 plies, 17.6s | v8 +24 =6 -10 | elapsed 99s, ETA 396s
+[ 41/200 20.5%] Game 35: v8 (W) vs v8-no-see (B): black wins by checkmate in 180 plies, 41.6s | v8 +24 =6 -11 | elapsed 102s, ETA 396s
+[ 42/200 21.0%] Game 50: v8-no-see (W) vs v8 (B): black wins by checkmate in 54 plies, 13.0s | v8 +25 =6 -11 | elapsed 104s, ETA 390s
+[ 43/200 21.5%] Game 42: v8-no-see (W) vs v8 (B): black wins by checkmate in 116 plies, 28.8s | v8 +26 =6 -11 | elapsed 104s, ETA 379s
+[ 44/200 22.0%] Game 44: v8-no-see (W) vs v8 (B): black wins by checkmate in 124 plies, 30.3s | v8 +27 =6 -11 | elapsed 108s, ETA 382s
+[ 45/200 22.5%] Game 45: v8 (W) vs v8-no-see (B): black wins by checkmate in 122 plies, 27.6s | v8 +27 =6 -12 | elapsed 108s, ETA 371s
+[ 46/200 23.0%] Game 40: v8-no-see (W) vs v8 (B): black wins by checkmate in 166 plies, 40.1s | v8 +28 =6 -12 | elapsed 111s, ETA 371s
+[ 47/200 23.5%] Game 49: v8 (W) vs v8-no-see (B): black wins by checkmate in 96 plies, 22.9s | v8 +28 =6 -13 | elapsed 112s, ETA 364s
+[ 48/200 24.0%] Game 51: v8 (W) vs v8-no-see (B): draw by threefold repetition in 92 plies, 20.4s | v8 +28 =7 -13 | elapsed 117s, ETA 370s
+[ 49/200 24.5%] Game 41: v8 (W) vs v8-no-see (B): draw by insufficient material in 192 plies, 46.7s | v8 +28 =8 -13 | elapsed 117s, ETA 362s
+[ 50/200 25.0%] Game 48: v8-no-see (W) vs v8 (B): draw by insufficient material in 136 plies, 33.4s | v8 +28 =9 -13 | elapsed 118s, ETA 354s
+[ 51/200 25.5%] Game 47: v8 (W) vs v8-no-see (B): black wins by checkmate in 178 plies, 45.0s | v8 +28 =9 -14 | elapsed 129s, ETA 378s
+[ 52/200 26.0%] Game 54: v8-no-see (W) vs v8 (B): black wins by checkmate in 118 plies, 29.7s | v8 +29 =9 -14 | elapsed 134s, ETA 380s
+[ 53/200 26.5%] Game 57: v8 (W) vs v8-no-see (B): draw by threefold repetition in 125 plies, 27.1s | v8 +29 =10 -14 | elapsed 135s, ETA 374s
+[ 54/200 27.0%] Game 60: v8-no-see (W) vs v8 (B): black wins by checkmate in 80 plies, 19.3s | v8 +30 =10 -14 | elapsed 136s, ETA 368s
+[ 55/200 27.5%] Game 53: v8 (W) vs v8-no-see (B): black wins by checkmate in 158 plies, 35.1s | v8 +30 =10 -15 | elapsed 137s, ETA 361s
+[ 56/200 28.0%] Game 59: v8 (W) vs v8-no-see (B): white wins by checkmate in 101 plies, 25.7s | v8 +31 =10 -15 | elapsed 138s, ETA 354s
+[ 57/200 28.5%] Game 62: v8-no-see (W) vs v8 (B): black wins by checkmate in 96 plies, 23.6s | v8 +32 =10 -15 | elapsed 142s, ETA 356s
+[ 58/200 29.0%] Game 56: v8-no-see (W) vs v8 (B): draw by threefold repetition in 140 plies, 34.2s | v8 +32 =11 -15 | elapsed 142s, ETA 347s
+[ 59/200 29.5%] Game 55: v8 (W) vs v8-no-see (B): white wins by checkmate in 153 plies, 38.2s | v8 +33 =11 -15 | elapsed 142s, ETA 339s
+[ 60/200 30.0%] Game 52: v8-no-see (W) vs v8 (B): white wins by checkmate in 173 plies, 43.5s | v8 +33 =11 -16 | elapsed 143s, ETA 333s
+[ 61/200 30.5%] Game 63: v8 (W) vs v8-no-see (B): white wins by checkmate in 97 plies, 23.0s | v8 +34 =11 -16 | elapsed 152s, ETA 347s
+[ 62/200 31.0%] Game 58: v8-no-see (W) vs v8 (B): black wins by checkmate in 176 plies, 41.9s | v8 +35 =11 -16 | elapsed 153s, ETA 340s
+[ 63/200 31.5%] Game 65: v8 (W) vs v8-no-see (B): black wins by checkmate in 82 plies, 21.1s | v8 +35 =11 -17 | elapsed 156s, ETA 339s
+[ 64/200 32.0%] Game 68: v8-no-see (W) vs v8 (B): black wins by checkmate in 92 plies, 21.3s | v8 +36 =11 -17 | elapsed 159s, ETA 338s
+[ 65/200 32.5%] Game 71: v8 (W) vs v8-no-see (B): white wins by checkmate in 71 plies, 18.0s | v8 +37 =11 -17 | elapsed 160s, ETA 332s
+[ 66/200 33.0%] Game 73: v8 (W) vs v8-no-see (B): white wins by checkmate in 33 plies, 8.4s | v8 +38 =11 -17 | elapsed 161s, ETA 326s
+[ 67/200 33.5%] Game 72: v8-no-see (W) vs v8 (B): black wins by checkmate in 70 plies, 19.1s | v8 +39 =11 -17 | elapsed 162s, ETA 321s
+[ 68/200 34.0%] Game 69: v8 (W) vs v8-no-see (B): black wins by checkmate in 80 plies, 22.2s | v8 +39 =11 -18 | elapsed 164s, ETA 319s
+[ 69/200 34.5%] Game 67: v8 (W) vs v8-no-see (B): white wins by checkmate in 107 plies, 27.7s | v8 +40 =11 -18 | elapsed 165s, ETA 313s
+[ 70/200 35.0%] Game 66: v8-no-see (W) vs v8 (B): black wins by checkmate in 114 plies, 29.1s | v8 +41 =11 -18 | elapsed 165s, ETA 307s
+[ 71/200 35.5%] Game 64: v8-no-see (W) vs v8 (B): draw by stalemate in 130 plies, 33.7s | v8 +41 =12 -18 | elapsed 167s, ETA 304s
+[ 72/200 36.0%] Game 70: v8-no-see (W) vs v8 (B): white wins by checkmate in 103 plies, 26.3s | v8 +41 =12 -19 | elapsed 168s, ETA 299s
+[ 73/200 36.5%] Game 61: v8 (W) vs v8-no-see (B): draw by move cap in 200 plies, 51.8s | v8 +41 =13 -19 | elapsed 169s, ETA 295s
+[ 74/200 37.0%] Game 83: v8 (W) vs v8-no-see (B): white wins by checkmate in 13 plies, 5.0s | v8 +42 =13 -19 | elapsed 173s, ETA 294s
+[ 75/200 37.5%] Game 75: v8 (W) vs v8-no-see (B): white wins by checkmate in 69 plies, 21.3s | v8 +43 =13 -19 | elapsed 178s, ETA 296s
+[ 76/200 38.0%] Game 81: v8 (W) vs v8-no-see (B): white wins by checkmate in 51 plies, 17.7s | v8 +44 =13 -19 | elapsed 183s, ETA 298s
+[ 77/200 38.5%] Game 74: v8-no-see (W) vs v8 (B): black wins by checkmate in 94 plies, 30.9s | v8 +45 =13 -19 | elapsed 184s, ETA 293s
+[ 78/200 39.0%] Game 76: v8-no-see (W) vs v8 (B): black wins by checkmate in 94 plies, 27.3s | v8 +46 =13 -19 | elapsed 186s, ETA 291s
+[ 79/200 39.5%] Game 85: v8 (W) vs v8-no-see (B): white wins by checkmate in 51 plies, 17.0s | v8 +47 =13 -19 | elapsed 186s, ETA 286s
+[ 80/200 40.0%] Game 82: v8-no-see (W) vs v8 (B): draw by threefold repetition in 56 plies, 21.1s | v8 +47 =14 -19 | elapsed 186s, ETA 280s
+[ 81/200 40.5%] Game 79: v8 (W) vs v8-no-see (B): white wins by checkmate in 79 plies, 27.1s | v8 +48 =14 -19 | elapsed 189s, ETA 278s
+[ 82/200 41.0%] Game 84: v8-no-see (W) vs v8 (B): white wins by checkmate in 79 plies, 24.7s | v8 +48 =14 -20 | elapsed 193s, ETA 278s
+[ 83/200 41.5%] Game 77: v8 (W) vs v8-no-see (B): white wins by checkmate in 103 plies, 34.0s | v8 +49 =14 -20 | elapsed 194s, ETA 274s
+[ 84/200 42.0%] Game 80: v8-no-see (W) vs v8 (B): black wins by checkmate in 102 plies, 32.3s | v8 +50 =14 -20 | elapsed 196s, ETA 271s
+[ 85/200 42.5%] Game 86: v8-no-see (W) vs v8 (B): white wins by checkmate in 79 plies, 24.7s | v8 +50 =14 -21 | elapsed 197s, ETA 267s
+[ 86/200 43.0%] Game 87: v8 (W) vs v8-no-see (B): white wins by checkmate in 73 plies, 24.2s | v8 +51 =14 -21 | elapsed 202s, ETA 267s
+[ 87/200 43.5%] Game 97: v8 (W) vs v8-no-see (B): white wins by checkmate in 17 plies, 6.1s | v8 +52 =14 -21 | elapsed 203s, ETA 264s
+[ 88/200 44.0%] Game 94: v8-no-see (W) vs v8 (B): black wins by checkmate in 28 plies, 10.7s | v8 +53 =14 -21 | elapsed 204s, ETA 259s
+[ 89/200 44.5%] Game 78: v8-no-see (W) vs v8 (B): black wins by checkmate in 136 plies, 44.6s | v8 +54 =14 -21 | elapsed 205s, ETA 256s
+[ 90/200 45.0%] Game 91: v8 (W) vs v8-no-see (B): white wins by checkmate in 57 plies, 20.4s | v8 +55 =14 -21 | elapsed 207s, ETA 253s
+[ 91/200 45.5%] Game 89: v8 (W) vs v8-no-see (B): white wins by checkmate in 75 plies, 24.4s | v8 +56 =14 -21 | elapsed 208s, ETA 249s
+[ 92/200 46.0%] Game 90: v8-no-see (W) vs v8 (B): black wins by checkmate in 72 plies, 23.9s | v8 +57 =14 -21 | elapsed 210s, ETA 247s
+[ 93/200 46.5%] Game 88: v8-no-see (W) vs v8 (B): white wins by checkmate in 93 plies, 31.1s | v8 +57 =14 -22 | elapsed 214s, ETA 246s
+[ 94/200 47.0%] Game 95: v8 (W) vs v8-no-see (B): white wins by checkmate in 59 plies, 20.0s | v8 +58 =14 -22 | elapsed 214s, ETA 241s
+[ 95/200 47.5%] Game 92: v8-no-see (W) vs v8 (B): black wins by checkmate in 82 plies, 28.2s | v8 +59 =14 -22 | elapsed 215s, ETA 237s
+[ 96/200 48.0%] Game 99: v8 (W) vs v8-no-see (B): white wins by checkmate in 43 plies, 13.6s | v8 +60 =14 -22 | elapsed 217s, ETA 235s
+[ 97/200 48.5%] Game 101: v8 (W) vs v8-no-see (B): white wins by checkmate in 41 plies, 12.3s | v8 +61 =14 -22 | elapsed 218s, ETA 231s
+[ 98/200 49.0%] Game 98: v8-no-see (W) vs v8 (B): black wins by checkmate in 52 plies, 17.4s | v8 +62 =14 -22 | elapsed 219s, ETA 228s
+[ 99/200 49.5%] Game 103: v8 (W) vs v8-no-see (B): white wins by checkmate in 37 plies, 12.9s | v8 +63 =14 -22 | elapsed 221s, ETA 225s
+[100/200 50.0%] Game 106: v8-no-see (W) vs v8 (B): black wins by checkmate in 26 plies, 9.3s | v8 +64 =14 -22 | elapsed 223s, ETA 223s
+[101/200 50.5%] Game 100: v8-no-see (W) vs v8 (B): black wins by checkmate in 56 plies, 19.7s | v8 +65 =14 -22 | elapsed 224s, ETA 219s
+[102/200 51.0%] Game 93: v8 (W) vs v8-no-see (B): black wins by checkmate in 108 plies, 37.6s | v8 +65 =14 -23 | elapsed 227s, ETA 218s
+[103/200 51.5%] Game 96: v8-no-see (W) vs v8 (B): black wins by checkmate in 104 plies, 33.0s | v8 +66 =14 -23 | elapsed 230s, ETA 216s
+[104/200 52.0%] Game 107: v8 (W) vs v8-no-see (B): white wins by checkmate in 49 plies, 15.4s | v8 +67 =14 -23 | elapsed 230s, ETA 213s
+[105/200 52.5%] Game 104: v8-no-see (W) vs v8 (B): black wins by checkmate in 72 plies, 22.7s | v8 +68 =14 -23 | elapsed 233s, ETA 211s
+[106/200 53.0%] Game 111: v8 (W) vs v8-no-see (B): white wins by checkmate in 53 plies, 19.6s | v8 +69 =14 -23 | elapsed 241s, ETA 213s
+[107/200 53.5%] Game 116: v8-no-see (W) vs v8 (B): white wins by checkmate in 51 plies, 15.1s | v8 +69 =14 -24 | elapsed 245s, ETA 213s
+[108/200 54.0%] Game 115: v8 (W) vs v8-no-see (B): white wins by checkmate in 53 plies, 16.9s | v8 +70 =14 -24 | elapsed 246s, ETA 210s
+[109/200 54.5%] Game 109: v8 (W) vs v8-no-see (B): white wins by checkmate in 101 plies, 32.2s | v8 +71 =14 -24 | elapsed 250s, ETA 209s
+[110/200 55.0%] Game 113: v8 (W) vs v8-no-see (B): white wins by checkmate in 87 plies, 27.8s | v8 +72 =14 -24 | elapsed 251s, ETA 206s
+[111/200 55.5%] Game 112: v8-no-see (W) vs v8 (B): black wins by checkmate in 90 plies, 28.8s | v8 +73 =14 -24 | elapsed 252s, ETA 202s
+[112/200 56.0%] Game 117: v8 (W) vs v8-no-see (B): white wins by checkmate in 61 plies, 19.7s | v8 +74 =14 -24 | elapsed 253s, ETA 199s
+[113/200 56.5%] Game 102: v8-no-see (W) vs v8 (B): draw by threefold repetition in 139 plies, 46.7s | v8 +74 =15 -24 | elapsed 254s, ETA 195s
+[114/200 57.0%] Game 119: v8 (W) vs v8-no-see (B): white wins by checkmate in 27 plies, 8.8s | v8 +75 =15 -24 | elapsed 254s, ETA 192s
+[115/200 57.5%] Game 118: v8-no-see (W) vs v8 (B): black wins by checkmate in 52 plies, 18.7s | v8 +76 =15 -24 | elapsed 259s, ETA 192s
+[116/200 58.0%] Game 125: v8 (W) vs v8-no-see (B): white wins by checkmate in 21 plies, 6.5s | v8 +77 =15 -24 | elapsed 260s, ETA 189s
+[117/200 58.5%] Game 123: v8 (W) vs v8-no-see (B): white wins by checkmate in 25 plies, 8.1s | v8 +78 =15 -24 | elapsed 260s, ETA 185s
+[118/200 59.0%] Game 122: v8-no-see (W) vs v8 (B): black wins by checkmate in 42 plies, 16.3s | v8 +79 =15 -24 | elapsed 268s, ETA 186s
+[119/200 59.5%] Game 114: v8-no-see (W) vs v8 (B): white wins by checkmate in 129 plies, 44.5s | v8 +79 =15 -25 | elapsed 271s, ETA 185s
+[120/200 60.0%] Game 126: v8-no-see (W) vs v8 (B): black wins by checkmate in 52 plies, 17.8s | v8 +80 =15 -25 | elapsed 272s, ETA 181s
+[121/200 60.5%] Game 121: v8 (W) vs v8-no-see (B): white wins by checkmate in 77 plies, 25.4s | v8 +81 =15 -25 | elapsed 275s, ETA 180s
+[122/200 61.0%] Game 129: v8 (W) vs v8-no-see (B): white wins by checkmate in 67 plies, 20.0s | v8 +82 =15 -25 | elapsed 280s, ETA 179s
+[123/200 61.5%] Game 105: v8 (W) vs v8-no-see (B): draw by move cap in 200 plies, 67.9s | v8 +82 =16 -25 | elapsed 282s, ETA 177s
+[124/200 62.0%] Game 110: v8-no-see (W) vs v8 (B): draw by move cap in 200 plies, 65.0s | v8 +82 =17 -25 | elapsed 284s, ETA 174s
+[125/200 62.5%] Game 108: v8-no-see (W) vs v8 (B): draw by move cap in 200 plies, 67.4s | v8 +82 =18 -25 | elapsed 284s, ETA 171s
+[126/200 63.0%] Game 120: v8-no-see (W) vs v8 (B): white wins by checkmate in 115 plies, 39.4s | v8 +82 =18 -26 | elapsed 286s, ETA 168s
+[127/200 63.5%] Game 127: v8 (W) vs v8-no-see (B): white wins by checkmate in 85 plies, 27.3s | v8 +83 =18 -26 | elapsed 287s, ETA 165s
+[128/200 64.0%] Game 130: v8-no-see (W) vs v8 (B): white wins by checkmate in 59 plies, 19.7s | v8 +83 =18 -27 | elapsed 288s, ETA 162s
+[129/200 64.5%] Game 124: v8-no-see (W) vs v8 (B): black wins by checkmate in 108 plies, 35.3s | v8 +84 =18 -27 | elapsed 288s, ETA 159s
+[130/200 65.0%] Game 131: v8 (W) vs v8-no-see (B): white wins by checkmate in 59 plies, 19.1s | v8 +85 =18 -27 | elapsed 290s, ETA 156s
+[131/200 65.5%] Game 139: v8 (W) vs v8-no-see (B): white wins by checkmate in 25 plies, 9.5s | v8 +86 =18 -27 | elapsed 296s, ETA 156s
+[132/200 66.0%] Game 133: v8 (W) vs v8-no-see (B): white wins by checkmate in 73 plies, 23.7s | v8 +87 =18 -27 | elapsed 299s, ETA 154s
+[133/200 66.5%] Game 141: v8 (W) vs v8-no-see (B): white wins by checkmate in 37 plies, 12.2s | v8 +88 =18 -27 | elapsed 300s, ETA 151s
+[134/200 67.0%] Game 137: v8 (W) vs v8-no-see (B): white wins by checkmate in 47 plies, 16.6s | v8 +89 =18 -27 | elapsed 301s, ETA 148s
+[135/200 67.5%] Game 134: v8-no-see (W) vs v8 (B): black wins by checkmate in 62 plies, 22.6s | v8 +90 =18 -27 | elapsed 303s, ETA 146s
+[136/200 68.0%] Game 135: v8 (W) vs v8-no-see (B): black wins by checkmate in 58 plies, 21.2s | v8 +90 =18 -28 | elapsed 303s, ETA 143s
+[137/200 68.5%] Game 140: v8-no-see (W) vs v8 (B): black wins by checkmate in 50 plies, 16.4s | v8 +91 =18 -28 | elapsed 304s, ETA 140s
+[138/200 69.0%] Game 136: v8-no-see (W) vs v8 (B): black wins by checkmate in 72 plies, 23.0s | v8 +92 =18 -28 | elapsed 307s, ETA 138s
+[139/200 69.5%] Game 142: v8-no-see (W) vs v8 (B): white wins by checkmate in 67 plies, 21.2s | v8 +92 =18 -29 | elapsed 312s, ETA 137s
+[140/200 70.0%] Game 132: v8-no-see (W) vs v8 (B): black wins by checkmate in 126 plies, 40.0s | v8 +93 =18 -29 | elapsed 312s, ETA 134s
+[141/200 70.5%] Game 145: v8 (W) vs v8-no-see (B): white wins by checkmate in 57 plies, 19.4s | v8 +94 =18 -29 | elapsed 320s, ETA 134s
+[142/200 71.0%] Game 128: v8-no-see (W) vs v8 (B): white wins by checkmate in 187 plies, 59.9s | v8 +94 =18 -30 | elapsed 320s, ETA 131s
+[143/200 71.5%] Game 143: v8 (W) vs v8-no-see (B): white wins by checkmate in 81 plies, 26.8s | v8 +95 =18 -30 | elapsed 323s, ETA 129s
+[144/200 72.0%] Game 151: v8 (W) vs v8-no-see (B): white wins by checkmate in 35 plies, 12.7s | v8 +96 =18 -30 | elapsed 324s, ETA 126s
+[145/200 72.5%] Game 147: v8 (W) vs v8-no-see (B): white wins by checkmate in 69 plies, 21.5s | v8 +97 =18 -30 | elapsed 325s, ETA 123s
+[146/200 73.0%] Game 149: v8 (W) vs v8-no-see (B): white wins by checkmate in 75 plies, 25.1s | v8 +98 =18 -30 | elapsed 329s, ETA 122s
+[147/200 73.5%] Game 146: v8-no-see (W) vs v8 (B): black wins by checkmate in 90 plies, 29.7s | v8 +99 =18 -30 | elapsed 331s, ETA 119s
+[148/200 74.0%] Game 148: v8-no-see (W) vs v8 (B): black wins by checkmate in 88 plies, 28.9s | v8 +100 =18 -30 | elapsed 332s, ETA 117s
+SPRT H1 accepted after 148 games (llr 2.98) - stopping early
+
+========================================================================
+FINAL RESULTS
+========================================================================
+                           games    share   avg move time
+v8 wins                      100    67.6%           0.27s
+v8-no-see wins                30    20.3%           0.28s
+draws                         18    12.2%                
+errors                         0
+
+Score of v8: 109.0/148
+Elo difference: +179 +/- 58 (95%)
+SPRT [0, 10] llr 2.98 (bounds -2.94, 2.94): H1 accepted
+Opening diversity (first 10 plies): 138 distinct / 148 games (93%)
+Terminations: threefold repetition: 8, checkmate: 130, move cap: 5, insufficient material: 4, stalemate: 1
+Total time: 332s
+CSV saved to ../measurements/ablation_see.csv

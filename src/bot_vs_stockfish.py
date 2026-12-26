@@ -2,7 +2,7 @@
 
 Usage (from the repo root):
     python src/bot_vs_stockfish.py --path C:/stockfish/stockfish.exe --games 10 --elo 1500
-    STOCKFISH_PATH=... python src/bot_vs_stockfish.py --bot v7 --depth 4 --skill 3 --pgn sf.pgn
+    STOCKFISH_PATH=... python src/bot_vs_stockfish.py --bot v8 --depth 4 --skill 3 --pgn sf.pgn
 
 Strength limiting: --elo (UCI_Elo, about 1320-3190) or --skill (Skill Level 0-20).
 A series against a limited engine gives an Elo estimate for our bot:
@@ -19,9 +19,9 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--path', default=os.environ.get('STOCKFISH_PATH'),
                    help='engine executable (default: $STOCKFISH_PATH)')
-    p.add_argument('--bot', default='v7', choices=[k for k in BOT_SPECS if k != 'stockfish'])
+    p.add_argument('--bot', default='v8', choices=[k for k in BOT_SPECS if k != 'stockfish'])
     p.add_argument('--depth', type=int, default=3, help='our bot depth')
-    p.add_argument('--time-limit', type=float, help='our bot seconds per move (v7)')
+    p.add_argument('--time-limit', type=float, help='our bot seconds per move (v7/v8)')
     p.add_argument('--games', type=int, default=2)
     p.add_argument('--elo', type=int, help='limit engine strength to this Elo')
     p.add_argument('--skill', type=int, help='engine Skill Level 0-20')
@@ -36,7 +36,7 @@ def main():
         p.error('give --path or set STOCKFISH_PATH')
 
     sf_kwargs = {'path': args.path, 'elo': args.elo, 'skill': args.skill, 'movetime': args.movetime}
-    bot_kwargs = {'time_limit': args.time_limit} if args.time_limit and args.bot == 'v7' else {}
+    bot_kwargs = {'time_limit': args.time_limit} if args.time_limit and args.bot in ('v7', 'v8') else {}
     sf_name = 'stockfish' + (f'@{args.elo}' if args.elo else '') + \
               (f'/skill{args.skill}' if args.skill is not None else '')
 

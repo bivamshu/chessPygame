@@ -1,0 +1,60 @@
+v7 vs stockfish - 40 games, depth 20, 8 workers
+------------------------------------------------------------------------
+[  1/40  2.5%] Game 1: v7 (W) vs stockfish (B): white wins by checkmate in 73 plies, 32.6s | v7 +1 =0 -0 | elapsed 34s, ETA 1328s
+[  2/40  5.0%] Game 5: v7 (W) vs stockfish (B): black wins by checkmate in 96 plies, 39.2s | v7 +1 =0 -1 | elapsed 41s, ETA 782s
+[  3/40  7.5%] Game 4: stockfish (W) vs v7 (B): draw by threefold repetition in 98 plies, 40.0s | v7 +1 =1 -1 | elapsed 42s, ETA 516s
+[  4/40 10.0%] Game 7: v7 (W) vs stockfish (B): white wins by checkmate in 91 plies, 42.9s | v7 +2 =1 -1 | elapsed 45s, ETA 405s
+[  5/40 12.5%] Game 2: stockfish (W) vs v7 (B): white wins by checkmate in 89 plies, 45.9s | v7 +2 =1 -2 | elapsed 48s, ETA 333s
+[  6/40 15.0%] Game 3: v7 (W) vs stockfish (B): draw by insufficient material in 154 plies, 65.3s | v7 +2 =2 -2 | elapsed 67s, ETA 380s
+[  7/40 17.5%] Game 8: stockfish (W) vs v7 (B): white wins by checkmate in 143 plies, 66.0s | v7 +2 =2 -3 | elapsed 68s, ETA 321s
+[  8/40 20.0%] Game 6: stockfish (W) vs v7 (B): draw by threefold repetition in 166 plies, 71.1s | v7 +2 =3 -3 | elapsed 73s, ETA 292s
+[  9/40 22.5%] Game 13: v7 (W) vs stockfish (B): white wins by checkmate in 51 plies, 24.9s | v7 +3 =3 -3 | elapsed 73s, ETA 252s
+[ 10/40 25.0%] Game 14: stockfish (W) vs v7 (B): white wins by checkmate in 51 plies, 21.4s | v7 +3 =3 -4 | elapsed 89s, ETA 268s
+[ 11/40 27.5%] Game 10: stockfish (W) vs v7 (B): draw by threefold repetition in 114 plies, 47.9s | v7 +3 =4 -4 | elapsed 90s, ETA 237s
+[ 12/40 30.0%] Game 9: v7 (W) vs stockfish (B): draw by threefold repetition in 123 plies, 57.6s | v7 +3 =5 -4 | elapsed 93s, ETA 216s
+[ 13/40 32.5%] Game 15: v7 (W) vs stockfish (B): white wins by checkmate in 65 plies, 31.1s | v7 +4 =5 -4 | elapsed 100s, ETA 208s
+[ 14/40 35.0%] Game 17: v7 (W) vs stockfish (B): white wins by checkmate in 79 plies, 33.9s | v7 +5 =5 -4 | elapsed 108s, ETA 201s
+[ 15/40 37.5%] Game 12: stockfish (W) vs v7 (B): white wins by checkmate in 157 plies, 68.1s | v7 +5 =5 -5 | elapsed 114s, ETA 190s
+[ 16/40 40.0%] Game 16: stockfish (W) vs v7 (B): white wins by checkmate in 95 plies, 41.7s | v7 +5 =5 -6 | elapsed 116s, ETA 174s
+[ 17/40 42.5%] Game 19: v7 (W) vs stockfish (B): white wins by checkmate in 69 plies, 33.8s | v7 +6 =5 -6 | elapsed 125s, ETA 169s
+[ 18/40 45.0%] Game 11: v7 (W) vs stockfish (B): white wins by checkmate in 177 plies, 85.7s | v7 +7 =5 -6 | elapsed 128s, ETA 157s
+[ 19/40 47.5%] Game 24: stockfish (W) vs v7 (B): white wins by checkmate in 41 plies, 18.9s | v7 +7 =5 -7 | elapsed 136s, ETA 150s
+[ 20/40 50.0%] Game 21: v7 (W) vs stockfish (B): black wins by checkmate in 70 plies, 34.6s | v7 +7 =5 -8 | elapsed 136s, ETA 136s
+[ 21/40 52.5%] Game 18: stockfish (W) vs v7 (B): black wins by checkmate in 98 plies, 47.3s | v7 +8 =5 -8 | elapsed 138s, ETA 125s
+[ 22/40 55.0%] Game 22: stockfish (W) vs v7 (B): black wins by checkmate in 66 plies, 31.0s | v7 +9 =5 -8 | elapsed 140s, ETA 115s
+[ 23/40 57.5%] Game 23: v7 (W) vs stockfish (B): white wins by checkmate in 105 plies, 45.9s | v7 +10 =5 -8 | elapsed 161s, ETA 119s
+[ 24/40 60.0%] Game 28: stockfish (W) vs v7 (B): white wins by checkmate in 65 plies, 29.2s | v7 +10 =5 -9 | elapsed 166s, ETA 111s
+[ 25/40 62.5%] Game 20: stockfish (W) vs v7 (B): draw by threefold repetition in 164 plies, 73.4s | v7 +10 =6 -9 | elapsed 167s, ETA 100s
+[ 26/40 65.0%] Game 29: v7 (W) vs stockfish (B): white wins by checkmate in 77 plies, 36.3s | v7 +11 =6 -9 | elapsed 175s, ETA 94s
+[ 27/40 67.5%] Game 25: v7 (W) vs stockfish (B): black wins by checkmate in 130 plies, 54.9s | v7 +11 =6 -10 | elapsed 181s, ETA 87s
+[ 28/40 70.0%] Game 30: stockfish (W) vs v7 (B): white wins by checkmate in 93 plies, 44.3s | v7 +11 =6 -11 | elapsed 185s, ETA 79s
+[ 29/40 72.5%] Game 31: v7 (W) vs stockfish (B): black wins by checkmate in 66 plies, 27.5s | v7 +11 =6 -12 | elapsed 189s, ETA 72s
+[ 30/40 75.0%] Game 33: v7 (W) vs stockfish (B): black wins by checkmate in 60 plies, 25.3s | v7 +11 =6 -13 | elapsed 194s, ETA 65s
+[ 31/40 77.5%] Game 34: stockfish (W) vs v7 (B): white wins by checkmate in 39 plies, 19.1s | v7 +11 =6 -14 | elapsed 195s, ETA 57s
+[ 32/40 80.0%] Game 32: stockfish (W) vs v7 (B): black wins by checkmate in 58 plies, 29.2s | v7 +12 =6 -14 | elapsed 196s, ETA 49s
+[ 33/40 82.5%] Game 35: v7 (W) vs stockfish (B): black wins by checkmate in 78 plies, 34.9s | v7 +12 =6 -15 | elapsed 217s, ETA 46s
+[ 34/40 85.0%] Game 26: stockfish (W) vs v7 (B): draw by move cap in 200 plies, 90.1s | v7 +12 =7 -15 | elapsed 219s, ETA 39s
+[ 35/40 87.5%] Game 36: stockfish (W) vs v7 (B): white wins by checkmate in 83 plies, 36.7s | v7 +12 =7 -16 | elapsed 223s, ETA 32s
+[ 36/40 90.0%] Game 37: v7 (W) vs stockfish (B): white wins by checkmate in 69 plies, 33.6s | v7 +13 =7 -16 | elapsed 224s, ETA 25s
+[ 37/40 92.5%] Game 27: v7 (W) vs stockfish (B): draw by move cap in 200 plies, 93.0s | v7 +13 =8 -16 | elapsed 230s, ETA 19s
+[ 38/40 95.0%] Game 38: stockfish (W) vs v7 (B): white wins by checkmate in 97 plies, 39.5s | v7 +13 =8 -17 | elapsed 234s, ETA 12s
+[ 39/40 97.5%] Game 40: stockfish (W) vs v7 (B): white wins by checkmate in 115 plies, 56.4s | v7 +13 =8 -18 | elapsed 253s, ETA 6s
+[ 40/40 100.0%] Game 39: v7 (W) vs stockfish (B): white wins by checkmate in 157 plies, 72.2s | v7 +14 =8 -18 | elapsed 268s, ETA 0s
+
+========================================================================
+FINAL RESULTS
+========================================================================
+                           games    share   avg move time
+v7 wins                       14    35.0%           0.80s
+stockfish wins                18    45.0%           0.10s
+draws                          8    20.0%                
+errors                         0
+
+Score of v7: 18.0/40
+Elo difference: -35 +/- 97 (95%)
+SPRT [0, 10] llr -0.17 (bounds -2.94, 2.94): continue
+Opening diversity (first 10 plies): 40 distinct / 40 games (100%)
+Terminations: checkmate: 32, insufficient material: 1, threefold repetition: 5, move cap: 2
+Total time: 268s
+PGN saved to ../measurements/v7_vs_sf1600.pgn
+CSV saved to ../measurements/v7_vs_sf1600.csv

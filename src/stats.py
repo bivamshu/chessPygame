@@ -50,7 +50,12 @@ def sprt(wins, draws, losses, elo0=0.0, elo1=10.0, alpha=0.05, beta=0.05):
     s = score_fraction(wins, draws, losses)
     var = (wins * (1 - s) ** 2 + draws * (0.5 - s) ** 2 + losses * s ** 2) / n
     if var <= 0:
-        return 0.0, lower, upper, 'continue'
+        # all results identical (e.g. a clean sweep): the variance is zero and
+        # the test could never decide. Add half a win and half a loss.
+        wins, losses = wins + 0.5, losses + 0.5
+        n = wins + draws + losses
+        s = (wins + 0.5 * draws) / n
+        var = (wins * (1 - s) ** 2 + draws * (0.5 - s) ** 2 + losses * s ** 2) / n
     s0, s1 = _expected(elo0), _expected(elo1)
     llr = n * (s1 - s0) * (2 * s - s0 - s1) / (2 * var)
     if llr >= upper:

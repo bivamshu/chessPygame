@@ -1,0 +1,119 @@
+v7-passed vs v7 - 100 games, depth 3, 12 workers
+------------------------------------------------------------------------
+[  1/100  1.0%] Game 2: v7 (W) vs v7-passed (B): black wins by checkmate in 76 plies, 42.9s | v7-passed +1 =0 -0 | elapsed 43s, ETA 4290s
+[  2/100  2.0%] Game 1: v7-passed (W) vs v7 (B): white wins by checkmate in 77 plies, 45.7s | v7-passed +2 =0 -0 | elapsed 46s, ETA 2260s
+[  3/100  3.0%] Game 3: v7-passed (W) vs v7 (B): draw by threefold repetition in 68 plies, 56.0s | v7-passed +2 =1 -0 | elapsed 56s, ETA 1825s
+[  4/100  4.0%] Game 4: v7 (W) vs v7-passed (B): draw by threefold repetition in 77 plies, 59.4s | v7-passed +2 =2 -0 | elapsed 60s, ETA 1437s
+[  5/100  5.0%] Game 8: v7 (W) vs v7-passed (B): black wins by checkmate in 62 plies, 70.8s | v7-passed +3 =2 -0 | elapsed 72s, ETA 1360s
+[  6/100  6.0%] Game 10: v7 (W) vs v7-passed (B): white wins by checkmate in 117 plies, 71.5s | v7-passed +3 =2 -1 | elapsed 72s, ETA 1133s
+[  7/100  7.0%] Game 7: v7-passed (W) vs v7 (B): black wins by checkmate in 62 plies, 71.9s | v7-passed +3 =2 -2 | elapsed 73s, ETA 963s
+[  8/100  8.0%] Game 6: v7 (W) vs v7-passed (B): white wins by checkmate in 79 plies, 73.0s | v7-passed +3 =2 -3 | elapsed 74s, ETA 847s
+[  9/100  9.0%] Game 5: v7-passed (W) vs v7 (B): black wins by checkmate in 174 plies, 77.0s | v7-passed +3 =2 -4 | elapsed 78s, ETA 784s
+[ 10/100 10.0%] Game 9: v7-passed (W) vs v7 (B): white wins by checkmate in 133 plies, 80.0s | v7-passed +4 =2 -4 | elapsed 81s, ETA 727s
+[ 11/100 11.0%] Game 12: v7 (W) vs v7-passed (B): white wins by checkmate in 127 plies, 90.6s | v7-passed +4 =2 -5 | elapsed 92s, ETA 741s
+[ 12/100 12.0%] Game 11: v7-passed (W) vs v7 (B): white wins by checkmate in 123 plies, 96.1s | v7-passed +5 =2 -5 | elapsed 97s, ETA 711s
+[ 13/100 13.0%] Game 14: v7 (W) vs v7-passed (B): white wins by checkmate in 127 plies, 76.4s | v7-passed +5 =2 -6 | elapsed 123s, ETA 820s
+[ 14/100 14.0%] Game 16: v7 (W) vs v7-passed (B): white wins by checkmate in 87 plies, 87.6s | v7-passed +5 =2 -7 | elapsed 148s, ETA 906s
+[ 15/100 15.0%] Game 23: v7-passed (W) vs v7 (B): white wins by checkmate in 171 plies, 146.8s | v7-passed +6 =2 -7 | elapsed 239s, ETA 1352s
+[ 16/100 16.0%] Game 22: v7 (W) vs v7-passed (B): white wins by checkmate in 133 plies, 159.2s | v7-passed +6 =2 -8 | elapsed 240s, ETA 1260s
+[ 17/100 17.0%] Game 15: v7-passed (W) vs v7 (B): white wins by checkmate in 109 plies, 260.2s | v7-passed +7 =2 -8 | elapsed 317s, ETA 1546s
+[ 18/100 18.0%] Game 13: v7-passed (W) vs v7 (B): white wins by checkmate in 147 plies, 285.9s | v7-passed +8 =2 -8 | elapsed 329s, ETA 1500s
+[ 19/100 19.0%] Game 19: v7-passed (W) vs v7 (B): black wins by checkmate in 152 plies, 259.6s | v7-passed +8 =2 -9 | elapsed 332s, ETA 1416s
+[ 20/100 20.0%] Game 24: v7 (W) vs v7-passed (B): black wins by checkmate in 120 plies, 242.5s | v7-passed +9 =2 -9 | elapsed 340s, ETA 1358s
+[ 21/100 21.0%] Game 21: v7-passed (W) vs v7 (B): white wins by checkmate in 141 plies, 264.9s | v7-passed +10 =2 -9 | elapsed 343s, ETA 1289s
+[ 22/100 22.0%] Game 20: v7 (W) vs v7-passed (B): black wins by checkmate in 168 plies, 279.2s | v7-passed +11 =2 -9 | elapsed 353s, ETA 1251s
+[ 23/100 23.0%] Game 18: v7 (W) vs v7-passed (B): white wins by checkmate in 149 plies, 347.4s | v7-passed +11 =2 -10 | elapsed 420s, ETA 1405s
+[ 24/100 24.0%] Game 26: v7 (W) vs v7-passed (B): white wins by checkmate in 55 plies, 283.4s | v7-passed +11 =2 -11 | elapsed 431s, ETA 1365s
+[ 25/100 25.0%] Game 17: v7-passed (W) vs v7 (B): white wins by checkmate in 55 plies, 375.2s | v7-passed +12 =2 -11 | elapsed 447s, ETA 1340s
+[ 26/100 26.0%] Game 25: v7-passed (W) vs v7 (B): white wins by checkmate in 87 plies, 324.6s | v7-passed +13 =2 -11 | elapsed 447s, ETA 1273s
+[ 27/100 27.0%] Game 28: v7 (W) vs v7-passed (B): black wins by checkmate in 138 plies, 208.3s | v7-passed +14 =2 -11 | elapsed 448s, ETA 1212s
+[ 28/100 28.0%] Game 29: v7-passed (W) vs v7 (B): black wins by checkmate in 48 plies, 179.9s | v7-passed +14 =2 -12 | elapsed 497s, ETA 1277s
+[ 29/100 29.0%] Game 34: v7 (W) vs v7-passed (B): draw by threefold repetition in 94 plies, 144.2s | v7-passed +14 =3 -12 | elapsed 497s, ETA 1217s
+[ 30/100 30.0%] Game 31: v7-passed (W) vs v7 (B): white wins by checkmate in 95 plies, 166.1s | v7-passed +15 =3 -12 | elapsed 498s, ETA 1162s
+[ 31/100 31.0%] Game 32: v7 (W) vs v7-passed (B): white wins by checkmate in 95 plies, 160.2s | v7-passed +15 =3 -13 | elapsed 500s, ETA 1112s
+[ 32/100 32.0%] Game 27: v7-passed (W) vs v7 (B): draw by move cap in 200 plies, 261.3s | v7-passed +15 =4 -13 | elapsed 500s, ETA 1062s
+[ 33/100 33.0%] Game 33: v7-passed (W) vs v7 (B): white wins by checkmate in 107 plies, 158.9s | v7-passed +16 =4 -13 | elapsed 501s, ETA 1018s
+[ 34/100 34.0%] Game 30: v7 (W) vs v7-passed (B): black wins by checkmate in 48 plies, 183.8s | v7-passed +17 =4 -13 | elapsed 513s, ETA 996s
+[ 35/100 35.0%] Game 37: v7-passed (W) vs v7 (B): white wins by checkmate in 123 plies, 99.8s | v7-passed +18 =4 -13 | elapsed 547s, ETA 1015s
+[ 36/100 36.0%] Game 35: v7-passed (W) vs v7 (B): black wins by checkmate in 158 plies, 148.8s | v7-passed +18 =4 -14 | elapsed 569s, ETA 1011s
+[ 37/100 37.0%] Game 38: v7 (W) vs v7-passed (B): white wins by checkmate in 191 plies, 123.0s | v7-passed +18 =4 -15 | elapsed 570s, ETA 971s
+[ 38/100 38.0%] Game 36: v7 (W) vs v7-passed (B): white wins by checkmate in 195 plies, 140.6s | v7-passed +18 =4 -16 | elapsed 572s, ETA 932s
+[ 39/100 39.0%] Game 41: v7-passed (W) vs v7 (B): black wins by checkmate in 58 plies, 81.9s | v7-passed +18 =4 -17 | elapsed 579s, ETA 906s
+[ 40/100 40.0%] Game 42: v7 (W) vs v7-passed (B): black wins by checkmate in 58 plies, 81.5s | v7-passed +19 =4 -17 | elapsed 580s, ETA 870s
+[ 41/100 41.0%] Game 44: v7 (W) vs v7-passed (B): white wins by checkmate in 125 plies, 94.0s | v7-passed +19 =4 -18 | elapsed 594s, ETA 855s
+[ 42/100 42.0%] Game 46: v7 (W) vs v7-passed (B): draw by threefold repetition in 74 plies, 81.3s | v7-passed +19 =5 -18 | elapsed 594s, ETA 821s
+[ 43/100 43.0%] Game 43: v7-passed (W) vs v7 (B): white wins by checkmate in 115 plies, 95.1s | v7-passed +20 =5 -18 | elapsed 595s, ETA 789s
+[ 44/100 44.0%] Game 45: v7-passed (W) vs v7 (B): black wins by checkmate in 82 plies, 108.9s | v7-passed +20 =5 -19 | elapsed 610s, ETA 777s
+[ 45/100 45.0%] Game 47: v7-passed (W) vs v7 (B): black wins by checkmate in 146 plies, 162.5s | v7-passed +20 =5 -20 | elapsed 709s, ETA 867s
+[ 46/100 46.0%] Game 52: v7 (W) vs v7-passed (B): black wins by checkmate in 84 plies, 134.1s | v7-passed +21 =5 -20 | elapsed 714s, ETA 838s
+[ 47/100 47.0%] Game 39: v7-passed (W) vs v7 (B): white wins by checkmate in 129 plies, 273.8s | v7-passed +22 =5 -20 | elapsed 722s, ETA 814s
+[ 48/100 48.0%] Game 40: v7 (W) vs v7-passed (B): white wins by checkmate in 117 plies, 227.0s | v7-passed +22 =5 -21 | elapsed 724s, ETA 784s
+[ 49/100 49.0%] Game 51: v7-passed (W) vs v7 (B): black wins by checkmate in 148 plies, 155.8s | v7-passed +22 =5 -22 | elapsed 735s, ETA 765s
+[ 50/100 50.0%] Game 48: v7 (W) vs v7-passed (B): white wins by checkmate in 169 plies, 175.2s | v7-passed +22 =5 -23 | elapsed 744s, ETA 744s
+[ 51/100 51.0%] Game 55: v7-passed (W) vs v7 (B): black wins by checkmate in 142 plies, 161.2s | v7-passed +22 =5 -24 | elapsed 756s, ETA 726s
+[ 52/100 52.0%] Game 56: v7 (W) vs v7-passed (B): white wins by checkmate in 151 plies, 149.5s | v7-passed +22 =5 -25 | elapsed 760s, ETA 701s
+[ 53/100 53.0%] Game 49: v7-passed (W) vs v7 (B): white wins by checkmate in 145 plies, 205.1s | v7-passed +23 =5 -25 | elapsed 775s, ETA 687s
+[ 54/100 54.0%] Game 54: v7 (W) vs v7-passed (B): black wins by checkmate in 156 plies, 187.6s | v7-passed +24 =5 -25 | elapsed 782s, ETA 666s
+[ 55/100 55.0%] Game 50: v7 (W) vs v7-passed (B): white wins by checkmate in 139 plies, 219.0s | v7-passed +24 =5 -26 | elapsed 791s, ETA 647s
+[ 56/100 56.0%] Game 59: v7-passed (W) vs v7 (B): black wins by checkmate in 62 plies, 78.1s | v7-passed +24 =5 -27 | elapsed 800s, ETA 629s
+[ 57/100 57.0%] Game 61: v7-passed (W) vs v7 (B): black wins by checkmate in 166 plies, 77.4s | v7-passed +24 =5 -28 | elapsed 812s, ETA 613s
+[ 58/100 58.0%] Game 57: v7-passed (W) vs v7 (B): black wins by checkmate in 88 plies, 112.3s | v7-passed +24 =5 -29 | elapsed 821s, ETA 595s
+[ 59/100 59.0%] Game 58: v7 (W) vs v7-passed (B): black wins by checkmate in 72 plies, 108.3s | v7-passed +25 =5 -29 | elapsed 822s, ETA 571s
+[ 60/100 60.0%] Game 60: v7 (W) vs v7-passed (B): black wins by checkmate in 160 plies, 98.9s | v7-passed +26 =5 -29 | elapsed 822s, ETA 548s
+[ 61/100 61.0%] Game 53: v7-passed (W) vs v7 (B): white wins by checkmate in 133 plies, 230.7s | v7-passed +27 =5 -29 | elapsed 825s, ETA 527s
+[ 62/100 62.0%] Game 65: v7-passed (W) vs v7 (B): black wins by checkmate in 108 plies, 59.2s | v7-passed +27 =5 -30 | elapsed 834s, ETA 511s
+[ 63/100 63.0%] Game 62: v7 (W) vs v7-passed (B): white wins by checkmate in 179 plies, 108.4s | v7-passed +27 =5 -31 | elapsed 852s, ETA 501s
+[ 64/100 64.0%] Game 66: v7 (W) vs v7-passed (B): draw by insufficient material in 178 plies, 102.9s | v7-passed +27 =6 -31 | elapsed 885s, ETA 498s
+[ 65/100 65.0%] Game 68: v7 (W) vs v7-passed (B): white wins by checkmate in 91 plies, 102.7s | v7-passed +27 =6 -32 | elapsed 903s, ETA 486s
+[ 66/100 66.0%] Game 73: v7-passed (W) vs v7 (B): white wins by checkmate in 141 plies, 90.3s | v7-passed +28 =6 -32 | elapsed 915s, ETA 471s
+[ 67/100 67.0%] Game 74: v7 (W) vs v7-passed (B): black wins by checkmate in 160 plies, 86.7s | v7-passed +29 =6 -32 | elapsed 921s, ETA 454s
+[ 68/100 68.0%] Game 75: v7-passed (W) vs v7 (B): white wins by checkmate in 55 plies, 80.2s | v7-passed +30 =6 -32 | elapsed 932s, ETA 439s
+[ 69/100 69.0%] Game 71: v7-passed (W) vs v7 (B): black wins by checkmate in 160 plies, 118.2s | v7-passed +30 =6 -33 | elapsed 940s, ETA 423s
+[ 70/100 70.0%] Game 67: v7-passed (W) vs v7 (B): black wins by checkmate in 164 plies, 161.0s | v7-passed +30 =6 -34 | elapsed 952s, ETA 408s
+[ 71/100 71.0%] Game 69: v7-passed (W) vs v7 (B): black wins by checkmate in 118 plies, 204.5s | v7-passed +30 =6 -35 | elapsed 1017s, ETA 415s
+[ 72/100 72.0%] Game 72: v7 (W) vs v7-passed (B): white wins by checkmate in 141 plies, 217.7s | v7-passed +30 =6 -36 | elapsed 1040s, ETA 405s
+[ 73/100 73.0%] Game 70: v7 (W) vs v7-passed (B): black wins by checkmate in 112 plies, 222.8s | v7-passed +31 =6 -36 | elapsed 1044s, ETA 386s
+[ 74/100 74.0%] Game 78: v7 (W) vs v7-passed (B): black wins by checkmate in 112 plies, 149.7s | v7-passed +32 =6 -36 | elapsed 1065s, ETA 374s
+[ 75/100 75.0%] Game 80: v7 (W) vs v7-passed (B): draw by move cap in 200 plies, 135.1s | v7-passed +32 =7 -36 | elapsed 1068s, ETA 356s
+[ 76/100 76.0%] Game 77: v7-passed (W) vs v7 (B): black wins by checkmate in 118 plies, 169.6s | v7-passed +32 =7 -37 | elapsed 1073s, ETA 339s
+[ 77/100 77.0%] Game 64: v7 (W) vs v7-passed (B): black wins by checkmate in 106 plies, 326.6s | v7-passed +33 =7 -37 | elapsed 1087s, ETA 325s
+[ 78/100 78.0%] Game 81: v7-passed (W) vs v7 (B): black wins by checkmate in 142 plies, 160.1s | v7-passed +33 =7 -38 | elapsed 1101s, ETA 310s
+[ 79/100 79.0%] Game 76: v7 (W) vs v7-passed (B): draw by threefold repetition in 69 plies, 222.0s | v7-passed +33 =8 -38 | elapsed 1107s, ETA 294s
+[ 80/100 80.0%] Game 84: v7 (W) vs v7-passed (B): white wins by checkmate in 117 plies, 67.3s | v7-passed +33 =8 -39 | elapsed 1108s, ETA 277s
+[ 81/100 81.0%] Game 79: v7-passed (W) vs v7 (B): white wins by checkmate in 151 plies, 190.6s | v7-passed +34 =8 -39 | elapsed 1112s, ETA 261s
+[ 82/100 82.0%] Game 83: v7-passed (W) vs v7 (B): white wins by checkmate in 117 plies, 96.3s | v7-passed +35 =8 -39 | elapsed 1113s, ETA 244s
+[ 83/100 83.0%] Game 85: v7-passed (W) vs v7 (B): white wins by checkmate in 105 plies, 166.9s | v7-passed +36 =8 -39 | elapsed 1211s, ETA 248s
+[ 84/100 84.0%] Game 86: v7 (W) vs v7-passed (B): white wins by checkmate in 91 plies, 151.4s | v7-passed +36 =8 -40 | elapsed 1216s, ETA 232s
+[ 85/100 85.0%] Game 89: v7-passed (W) vs v7 (B): black wins by checkmate in 42 plies, 130.2s | v7-passed +36 =8 -41 | elapsed 1217s, ETA 215s
+[ 86/100 86.0%] Game 82: v7 (W) vs v7-passed (B): white wins by checkmate in 117 plies, 269.4s | v7-passed +36 =8 -42 | elapsed 1221s, ETA 199s
+[ 87/100 87.0%] Game 90: v7 (W) vs v7-passed (B): black wins by checkmate in 114 plies, 190.9s | v7-passed +37 =8 -42 | elapsed 1292s, ETA 193s
+[ 88/100 88.0%] Game 93: v7-passed (W) vs v7 (B): black wins by checkmate in 96 plies, 224.1s | v7-passed +37 =8 -43 | elapsed 1336s, ETA 182s
+[ 89/100 89.0%] Game 88: v7 (W) vs v7-passed (B): draw by threefold repetition in 121 plies, 268.6s | v7-passed +37 =9 -43 | elapsed 1341s, ETA 166s
+[ 90/100 90.0%] Game 92: v7 (W) vs v7-passed (B): white wins by checkmate in 83 plies, 262.7s | v7-passed +37 =9 -44 | elapsed 1370s, ETA 152s
+[ 91/100 91.0%] Game 91: v7-passed (W) vs v7 (B): white wins by checkmate in 99 plies, 275.9s | v7-passed +38 =9 -44 | elapsed 1383s, ETA 137s
+[ 92/100 92.0%] Game 87: v7-passed (W) vs v7 (B): white wins by checkmate in 127 plies, 333.2s | v7-passed +39 =9 -44 | elapsed 1401s, ETA 122s
+[ 93/100 93.0%] Game 95: v7-passed (W) vs v7 (B): black wins by checkmate in 90 plies, 191.3s | v7-passed +39 =9 -45 | elapsed 1402s, ETA 106s
+[ 94/100 94.0%] Game 96: v7 (W) vs v7-passed (B): black wins by checkmate in 86 plies, 235.8s | v7-passed +40 =9 -45 | elapsed 1452s, ETA 93s
+[ 95/100 95.0%] Game 94: v7 (W) vs v7-passed (B): black wins by checkmate in 174 plies, 345.2s | v7-passed +41 =9 -45 | elapsed 1458s, ETA 77s
+[ 96/100 96.0%] Game 98: v7 (W) vs v7-passed (B): white wins by checkmate in 109 plies, 267.3s | v7-passed +41 =9 -46 | elapsed 1488s, ETA 62s
+[ 97/100 97.0%] Game 97: v7-passed (W) vs v7 (B): white wins by checkmate in 199 plies, 310.7s | v7-passed +42 =9 -46 | elapsed 1528s, ETA 47s
+[ 98/100 98.0%] Game 99: v7-passed (W) vs v7 (B): black wins by checkmate in 76 plies, 274.9s | v7-passed +42 =9 -47 | elapsed 1567s, ETA 32s
+[ 99/100 99.0%] Game 100: v7 (W) vs v7-passed (B): white wins by checkmate in 85 plies, 263.4s | v7-passed +42 =9 -48 | elapsed 1599s, ETA 16s
+[100/100 100.0%] Game 63: v7-passed (W) vs v7 (B): draw by move cap in 200 plies, 1070.5s | v7-passed +42 =10 -48 | elapsed 1827s, ETA 0s
+
+========================================================================
+FINAL RESULTS
+========================================================================
+                           games    share   avg move time
+v7-passed wins                42    42.0%           1.52s
+v7 wins                       48    48.0%           1.48s
+draws                         10    10.0%                
+errors                         0
+
+Score of v7-passed: 47.0/100
+Elo difference: -21 +/- 65 (95%)
+SPRT [0, 10] llr -0.24 (bounds -2.94, 2.94): continue
+Opening diversity (first 10 plies): 50 distinct / 100 games (50%)
+Terminations: checkmate: 90, threefold repetition: 6, move cap: 3, insufficient material: 1
+Total time: 1828s
+CSV saved to ../measurements/tune_passed.csv

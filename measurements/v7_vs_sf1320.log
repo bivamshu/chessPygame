@@ -1,0 +1,60 @@
+v7 vs stockfish - 40 games, depth 20, 8 workers
+------------------------------------------------------------------------
+[  1/40  2.5%] Game 3: v7 (W) vs stockfish (B): white wins by checkmate in 17 plies, 6.9s | v7 +1 =0 -0 | elapsed 9s, ETA 345s
+[  2/40  5.0%] Game 5: v7 (W) vs stockfish (B): white wins by checkmate in 41 plies, 18.9s | v7 +2 =0 -0 | elapsed 21s, ETA 396s
+[  3/40  7.5%] Game 4: stockfish (W) vs v7 (B): black wins by checkmate in 42 plies, 20.7s | v7 +3 =0 -0 | elapsed 23s, ETA 279s
+[  4/40 10.0%] Game 8: stockfish (W) vs v7 (B): black wins by checkmate in 54 plies, 21.1s | v7 +4 =0 -0 | elapsed 23s, ETA 208s
+[  5/40 12.5%] Game 1: v7 (W) vs stockfish (B): white wins by checkmate in 57 plies, 25.8s | v7 +5 =0 -0 | elapsed 28s, ETA 194s
+[  6/40 15.0%] Game 9: v7 (W) vs stockfish (B): white wins by checkmate in 43 plies, 18.8s | v7 +6 =0 -0 | elapsed 28s, ETA 159s
+[  7/40 17.5%] Game 6: stockfish (W) vs v7 (B): draw by threefold repetition in 65 plies, 31.4s | v7 +6 =1 -0 | elapsed 33s, ETA 157s
+[  8/40 20.0%] Game 2: stockfish (W) vs v7 (B): black wins by checkmate in 72 plies, 33.2s | v7 +7 =1 -0 | elapsed 35s, ETA 141s
+[  9/40 22.5%] Game 15: v7 (W) vs stockfish (B): white wins by checkmate in 19 plies, 7.6s | v7 +8 =1 -0 | elapsed 42s, ETA 144s
+[ 10/40 25.0%] Game 10: stockfish (W) vs v7 (B): black wins by checkmate in 54 plies, 23.1s | v7 +9 =1 -0 | elapsed 45s, ETA 134s
+[ 11/40 27.5%] Game 7: v7 (W) vs stockfish (B): white wins by checkmate in 93 plies, 45.0s | v7 +10 =1 -0 | elapsed 47s, ETA 124s
+[ 12/40 30.0%] Game 14: stockfish (W) vs v7 (B): black wins by checkmate in 50 plies, 22.3s | v7 +11 =1 -0 | elapsed 51s, ETA 119s
+[ 13/40 32.5%] Game 13: v7 (W) vs stockfish (B): white wins by checkmate in 71 plies, 33.3s | v7 +12 =1 -0 | elapsed 62s, ETA 128s
+[ 14/40 35.0%] Game 12: stockfish (W) vs v7 (B): black wins by checkmate in 98 plies, 40.9s | v7 +13 =1 -0 | elapsed 65s, ETA 120s
+[ 15/40 37.5%] Game 16: stockfish (W) vs v7 (B): black wins by checkmate in 64 plies, 29.7s | v7 +14 =1 -0 | elapsed 66s, ETA 110s
+[ 16/40 40.0%] Game 17: v7 (W) vs stockfish (B): white wins by checkmate in 61 plies, 25.0s | v7 +15 =1 -0 | elapsed 68s, ETA 101s
+[ 17/40 42.5%] Game 18: stockfish (W) vs v7 (B): black wins by checkmate in 48 plies, 23.0s | v7 +16 =1 -0 | elapsed 69s, ETA 93s
+[ 18/40 45.0%] Game 11: v7 (W) vs stockfish (B): draw by threefold repetition in 102 plies, 46.6s | v7 +16 =2 -0 | elapsed 70s, ETA 86s
+[ 19/40 47.5%] Game 20: stockfish (W) vs v7 (B): black wins by checkmate in 54 plies, 22.5s | v7 +17 =2 -0 | elapsed 74s, ETA 82s
+[ 20/40 50.0%] Game 19: v7 (W) vs stockfish (B): white wins by checkmate in 65 plies, 30.6s | v7 +18 =2 -0 | elapsed 78s, ETA 78s
+[ 21/40 52.5%] Game 25: v7 (W) vs stockfish (B): white wins by checkmate in 23 plies, 11.1s | v7 +19 =2 -0 | elapsed 80s, ETA 73s
+[ 22/40 55.0%] Game 26: stockfish (W) vs v7 (B): white wins by checkmate in 39 plies, 18.6s | v7 +19 =2 -1 | elapsed 89s, ETA 73s
+[ 23/40 57.5%] Game 21: v7 (W) vs stockfish (B): white wins by checkmate in 59 plies, 27.6s | v7 +20 =2 -1 | elapsed 90s, ETA 66s
+[ 24/40 60.0%] Game 22: stockfish (W) vs v7 (B): black wins by checkmate in 60 plies, 24.9s | v7 +21 =2 -1 | elapsed 90s, ETA 60s
+[ 25/40 62.5%] Game 24: stockfish (W) vs v7 (B): black wins by checkmate in 64 plies, 26.9s | v7 +22 =2 -1 | elapsed 95s, ETA 57s
+[ 26/40 65.0%] Game 27: v7 (W) vs stockfish (B): white wins by checkmate in 49 plies, 21.7s | v7 +23 =2 -1 | elapsed 97s, ETA 52s
+[ 27/40 67.5%] Game 32: stockfish (W) vs v7 (B): white wins by checkmate in 35 plies, 16.4s | v7 +23 =2 -2 | elapsed 107s, ETA 52s
+[ 28/40 70.0%] Game 29: v7 (W) vs stockfish (B): white wins by checkmate in 67 plies, 28.5s | v7 +24 =2 -2 | elapsed 110s, ETA 47s
+[ 29/40 72.5%] Game 30: stockfish (W) vs v7 (B): white wins by checkmate in 51 plies, 20.6s | v7 +24 =2 -3 | elapsed 111s, ETA 42s
+[ 30/40 75.0%] Game 31: v7 (W) vs stockfish (B): white wins by checkmate in 43 plies, 20.5s | v7 +25 =2 -3 | elapsed 111s, ETA 37s
+[ 31/40 77.5%] Game 28: stockfish (W) vs v7 (B): black wins by checkmate in 78 plies, 36.2s | v7 +26 =2 -3 | elapsed 116s, ETA 34s
+[ 32/40 80.0%] Game 35: v7 (W) vs stockfish (B): white wins by checkmate in 25 plies, 10.4s | v7 +27 =2 -3 | elapsed 118s, ETA 30s
+[ 33/40 82.5%] Game 23: v7 (W) vs stockfish (B): black wins by checkmate in 114 plies, 52.8s | v7 +27 =2 -4 | elapsed 119s, ETA 25s
+[ 34/40 85.0%] Game 33: v7 (W) vs stockfish (B): white wins by checkmate in 49 plies, 23.4s | v7 +28 =2 -4 | elapsed 119s, ETA 21s
+[ 35/40 87.5%] Game 34: stockfish (W) vs v7 (B): black wins by checkmate in 72 plies, 34.2s | v7 +29 =2 -4 | elapsed 132s, ETA 19s
+[ 36/40 90.0%] Game 37: v7 (W) vs stockfish (B): white wins by checkmate in 53 plies, 21.8s | v7 +30 =2 -4 | elapsed 133s, ETA 15s
+[ 37/40 92.5%] Game 38: stockfish (W) vs v7 (B): black wins by checkmate in 60 plies, 28.6s | v7 +31 =2 -4 | elapsed 140s, ETA 11s
+[ 38/40 95.0%] Game 36: stockfish (W) vs v7 (B): white wins by checkmate in 69 plies, 34.4s | v7 +31 =2 -5 | elapsed 145s, ETA 8s
+[ 39/40 97.5%] Game 40: stockfish (W) vs v7 (B): black wins by checkmate in 62 plies, 28.1s | v7 +32 =2 -5 | elapsed 147s, ETA 4s
+[ 40/40 100.0%] Game 39: v7 (W) vs stockfish (B): white wins by checkmate in 79 plies, 35.9s | v7 +33 =2 -5 | elapsed 152s, ETA 0s
+
+========================================================================
+FINAL RESULTS
+========================================================================
+                           games    share   avg move time
+v7 wins                       33    82.5%           0.80s
+stockfish wins                 5    12.5%           0.10s
+draws                          2     5.0%                
+errors                         0
+
+Score of v7: 34.0/40
+Elo difference: +301 +/- 143 (95%)
+SPRT [0, 10] llr 1.72 (bounds -2.94, 2.94): continue
+Opening diversity (first 10 plies): 40 distinct / 40 games (100%)
+Terminations: checkmate: 38, threefold repetition: 2
+Total time: 152s
+PGN saved to ../measurements/v7_vs_sf1320.pgn
+CSV saved to ../measurements/v7_vs_sf1320.csv

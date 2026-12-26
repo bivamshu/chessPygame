@@ -16,12 +16,13 @@ _bot = None  # lives inside the worker process
 def search(board, color, settings):
     """Worker-side entry point. Returns a plain, picklable result dict."""
     global _bot
-    from v7 import IntelligentBot
+    from v8 import IntelligentBot
     if _bot is None:
         _bot = IntelligentBot(board)
     _bot.board = board
     _bot.depth = settings.get('depth', 4)
     _bot.time_limit = settings.get('time_limit')
+    _bot.max_time = settings.get('max_time')
     _bot.randomness = settings.get('randomness', 0)
     _bot.use_book = settings.get('use_book', True)
     piece, move, score = _bot.select_move(color, return_eval=True)

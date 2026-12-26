@@ -1,0 +1,73 @@
+v8 vs v7 - 400 games, depth 30, 12 workers
+------------------------------------------------------------------------
+[  1/400  0.2%] Game 1: v8 (W) vs v7 (B): white wins by checkmate in 47 plies, 17.3s | v8 +1 =0 -0 | elapsed 18s, ETA 7013s
+[  2/400  0.5%] Game 3: v8 (W) vs v7 (B): white wins by checkmate in 63 plies, 24.2s | v8 +2 =0 -0 | elapsed 25s, ETA 4879s
+[  3/400  0.8%] Game 4: v7 (W) vs v8 (B): black wins by checkmate in 62 plies, 24.3s | v8 +3 =0 -0 | elapsed 25s, ETA 3266s
+[  4/400  1.0%] Game 11: v8 (W) vs v7 (B): white wins by checkmate in 69 plies, 27.0s | v8 +4 =0 -0 | elapsed 28s, ETA 2776s
+[  5/400  1.2%] Game 7: v8 (W) vs v7 (B): white wins by checkmate in 71 plies, 28.2s | v8 +5 =0 -0 | elapsed 29s, ETA 2285s
+[  6/400  1.5%] Game 2: v7 (W) vs v8 (B): black wins by checkmate in 114 plies, 44.3s | v8 +6 =0 -0 | elapsed 45s, ETA 2930s
+[  7/400  1.8%] Game 10: v7 (W) vs v8 (B): black wins by checkmate in 118 plies, 45.4s | v8 +7 =0 -0 | elapsed 46s, ETA 2602s
+[  8/400  2.0%] Game 17: v8 (W) vs v7 (B): white wins by checkmate in 65 plies, 25.1s | v8 +8 =0 -0 | elapsed 54s, ETA 2647s
+[  9/400  2.2%] Game 8: v7 (W) vs v8 (B): white wins by checkmate in 133 plies, 53.3s | v8 +8 =0 -1 | elapsed 54s, ETA 2357s
+[ 10/400  2.5%] Game 12: v7 (W) vs v8 (B): white wins by checkmate in 141 plies, 59.0s | v8 +8 =0 -2 | elapsed 60s, ETA 2358s
+[ 11/400  2.8%] Game 13: v8 (W) vs v7 (B): black wins by checkmate in 96 plies, 43.4s | v8 +8 =0 -3 | elapsed 62s, ETA 2183s
+[ 12/400  3.0%] Game 15: v8 (W) vs v7 (B): white wins by checkmate in 93 plies, 40.1s | v8 +9 =0 -3 | elapsed 65s, ETA 2112s
+[ 13/400  3.2%] Game 5: v8 (W) vs v7 (B): draw by insufficient material in 146 plies, 66.6s | v8 +9 =1 -3 | elapsed 68s, ETA 2012s
+[ 14/400  3.5%] Game 16: v7 (W) vs v8 (B): black wins by checkmate in 94 plies, 39.4s | v8 +10 =1 -3 | elapsed 68s, ETA 1867s
+[ 15/400  3.8%] Game 20: v7 (W) vs v8 (B): black wins by checkmate in 38 plies, 16.7s | v8 +11 =1 -3 | elapsed 71s, ETA 1816s
+[ 16/400  4.0%] Game 14: v7 (W) vs v8 (B): white wins by checkmate in 105 plies, 46.2s | v8 +11 =1 -4 | elapsed 71s, ETA 1705s
+[ 17/400  4.2%] Game 22: v7 (W) vs v8 (B): black wins by checkmate in 26 plies, 14.0s | v8 +12 =1 -4 | elapsed 75s, ETA 1680s
+[ 18/400  4.5%] Game 21: v8 (W) vs v7 (B): white wins by checkmate in 41 plies, 21.9s | v8 +13 =1 -4 | elapsed 76s, ETA 1622s
+[ 19/400  4.8%] Game 23: v8 (W) vs v7 (B): white wins by checkmate in 41 plies, 24.0s | v8 +14 =1 -4 | elapsed 86s, ETA 1721s
+[ 20/400  5.0%] Game 19: v8 (W) vs v7 (B): white wins by checkmate in 79 plies, 39.4s | v8 +15 =1 -4 | elapsed 86s, ETA 1634s
+[ 21/400  5.2%] Game 24: v7 (W) vs v8 (B): black wins by checkmate in 40 plies, 20.9s | v8 +16 =1 -4 | elapsed 86s, ETA 1557s
+[ 22/400  5.5%] Game 9: v8 (W) vs v7 (B): draw by move cap in 200 plies, 84.9s | v8 +16 =2 -4 | elapsed 86s, ETA 1483s
+[ 23/400  5.8%] Game 27: v8 (W) vs v7 (B): white wins by checkmate in 31 plies, 17.5s | v8 +17 =2 -4 | elapsed 88s, ETA 1447s
+[ 24/400  6.0%] Game 6: v7 (W) vs v8 (B): black wins by checkmate in 200 plies, 91.5s | v8 +18 =2 -4 | elapsed 92s, ETA 1447s
+[ 25/400  6.2%] Game 28: v7 (W) vs v8 (B): black wins by checkmate in 42 plies, 21.9s | v8 +19 =2 -4 | elapsed 93s, ETA 1395s
+[ 26/400  6.5%] Game 26: v7 (W) vs v8 (B): black wins by checkmate in 50 plies, 26.3s | v8 +20 =2 -4 | elapsed 95s, ETA 1362s
+[ 27/400  6.8%] Game 35: v8 (W) vs v7 (B): white wins by checkmate in 15 plies, 6.9s | v8 +21 =2 -4 | elapsed 95s, ETA 1319s
+[ 28/400  7.0%] Game 29: v8 (W) vs v7 (B): white wins by checkmate in 43 plies, 22.2s | v8 +22 =2 -4 | elapsed 97s, ETA 1286s
+[ 29/400  7.2%] Game 33: v8 (W) vs v7 (B): white wins by checkmate in 31 plies, 14.8s | v8 +23 =2 -4 | elapsed 101s, ETA 1294s
+[ 30/400  7.5%] Game 25: v8 (W) vs v7 (B): white wins by checkmate in 89 plies, 47.3s | v8 +24 =2 -4 | elapsed 115s, ETA 1417s
+[ 31/400  7.8%] Game 31: v8 (W) vs v7 (B): white wins by checkmate in 51 plies, 28.9s | v8 +25 =2 -4 | elapsed 115s, ETA 1369s
+[ 32/400  8.0%] Game 18: v7 (W) vs v8 (B): black wins by checkmate in 136 plies, 71.9s | v8 +26 =2 -4 | elapsed 117s, ETA 1340s
+[ 33/400  8.2%] Game 39: v8 (W) vs v7 (B): white wins by checkmate in 37 plies, 21.2s | v8 +27 =2 -4 | elapsed 117s, ETA 1298s
+[ 34/400  8.5%] Game 34: v7 (W) vs v8 (B): black wins by checkmate in 62 plies, 31.3s | v8 +28 =2 -4 | elapsed 118s, ETA 1267s
+[ 35/400  8.8%] Game 30: v7 (W) vs v8 (B): black wins by checkmate in 78 plies, 43.0s | v8 +29 =2 -4 | elapsed 119s, ETA 1245s
+[ 36/400  9.0%] Game 38: v7 (W) vs v8 (B): black wins by checkmate in 58 plies, 27.9s | v8 +30 =2 -4 | elapsed 123s, ETA 1241s
+[ 37/400  9.2%] Game 32: v7 (W) vs v8 (B): black wins by checkmate in 74 plies, 39.6s | v8 +31 =2 -4 | elapsed 126s, ETA 1232s
+[ 38/400  9.5%] Game 37: v8 (W) vs v7 (B): white wins by checkmate in 61 plies, 33.3s | v8 +32 =2 -4 | elapsed 127s, ETA 1207s
+[ 39/400  9.8%] Game 40: v7 (W) vs v8 (B): black wins by checkmate in 64 plies, 34.8s | v8 +33 =2 -4 | elapsed 132s, ETA 1218s
+[ 40/400 10.0%] Game 50: v7 (W) vs v8 (B): white wins by checkmate in 37 plies, 19.7s | v8 +33 =2 -5 | elapsed 146s, ETA 1318s
+[ 41/400 10.2%] Game 46: v7 (W) vs v8 (B): black wins by checkmate in 58 plies, 29.0s | v8 +34 =2 -5 | elapsed 147s, ETA 1286s
+[ 42/400 10.5%] Game 41: v8 (W) vs v7 (B): white wins by checkmate in 93 plies, 46.6s | v8 +35 =2 -5 | elapsed 148s, ETA 1262s
+[ 43/400 10.8%] Game 42: v7 (W) vs v8 (B): black wins by checkmate in 76 plies, 37.4s | v8 +36 =2 -5 | elapsed 152s, ETA 1265s
+[ 44/400 11.0%] Game 47: v8 (W) vs v7 (B): white wins by checkmate in 71 plies, 35.6s | v8 +37 =2 -5 | elapsed 155s, ETA 1255s
+[ 45/400 11.2%] Game 51: v8 (W) vs v7 (B): white wins by checkmate in 57 plies, 24.4s | v8 +38 =2 -5 | elapsed 156s, ETA 1232s
+[ 46/400 11.5%] Game 52: v7 (W) vs v8 (B): black wins by checkmate in 22 plies, 12.2s | v8 +39 =2 -5 | elapsed 159s, ETA 1221s
+[ 47/400 11.8%] Game 49: v8 (W) vs v7 (B): white wins by checkmate in 71 plies, 35.3s | v8 +40 =2 -5 | elapsed 161s, ETA 1211s
+[ 48/400 12.0%] Game 45: v8 (W) vs v7 (B): white wins by checkmate in 91 plies, 45.5s | v8 +41 =2 -5 | elapsed 162s, ETA 1190s
+[ 49/400 12.2%] Game 55: v8 (W) vs v7 (B): white wins by checkmate in 27 plies, 14.5s | v8 +42 =2 -5 | elapsed 167s, ETA 1195s
+[ 50/400 12.5%] Game 53: v8 (W) vs v7 (B): white wins by checkmate in 51 plies, 23.2s | v8 +43 =2 -5 | elapsed 170s, ETA 1191s
+[ 51/400 12.8%] Game 58: v7 (W) vs v8 (B): black wins by checkmate in 42 plies, 21.7s | v8 +44 =2 -5 | elapsed 181s, ETA 1237s
+[ 52/400 13.0%] Game 61: v8 (W) vs v7 (B): white wins by checkmate in 35 plies, 14.6s | v8 +45 =2 -5 | elapsed 181s, ETA 1215s
+SPRT H1 accepted after 52 games (llr 3.05) - stopping early
+
+========================================================================
+FINAL RESULTS
+========================================================================
+                           games    share   avg move time
+v8 wins                       45    86.5%           0.45s
+v7 wins                        5     9.6%           0.48s
+draws                          2     3.8%                
+errors                         0
+
+Score of v8: 46.0/52
+Elo difference: +354 +/- 141 (95%)
+SPRT [0, 10] llr 3.05 (bounds -2.94, 2.94): H1 accepted
+Opening diversity (first 10 plies): 52 distinct / 52 games (100%)
+Terminations: checkmate: 50, insufficient material: 1, move cap: 1
+Total time: 182s
+PGN saved to ../measurements/v8_vs_v7.pgn
+CSV saved to ../measurements/v8_vs_v7.csv

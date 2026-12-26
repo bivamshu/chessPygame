@@ -34,6 +34,7 @@ BOT_SPECS = {
     'v5': ('v5_quiesence', 'IntelligentBot'),
     'v6': ('v6', 'IntelligentBot'),
     'v7': ('v7', 'IntelligentBot'),
+    'v8': ('v8', 'IntelligentBot'),
     'random': ('random_bot', 'RandomBot'),
     'stockfish': ('stockfish_bot', 'StockfishBot'),
 }
@@ -188,6 +189,8 @@ class MatchManager:
         self.log_eval = log_eval
         self.opening_fens = self._read_openings(openings_file) if openings_file else None
         self.results = []
+        self.stopped_early = None
+        self.sprt_bounds = (0.0, 10.0)   # (elo0, elo1) for the SPRT
 
     # ------------------------------------------------------------------
     # openings
@@ -253,14 +256,17 @@ class MatchManager:
     # ------------------------------------------------------------------
 
     def run_series(self, games=10, workers=1, show=False, pgn_path=None,
-                   csv_path=None, json_path=None):
+                   csv_path=None, json_path=None, sprt_stop=False):
         """Play `games` games and print a summary. Returns the score dict.
 
-        workers  >1 plays games in parallel processes (not with show=True)
-        show     open a pygame window and watch the games live
+        workers    >1 plays games in parallel processes (not with show=True)
+        show       open a pygame window and watch the games live
+        sprt_stop  end the series as soon as the SPRT accepts H0 or H1
+                   (bounds: self.sprt_bounds); `games` is then the maximum
         """
         tasks = self.make_tasks(games)
         self.results = []
+        self.stopped_early = None
         start = time.time()
         print(f"{self.name_a} vs {self.name_b} - {games} games, depth {self.depth}, "
               f"{'%d workers' % workers if workers > 1 else 'sequential'}")
@@ -269,15 +275,30 @@ class MatchManager:
         if workers > 1:
             if show:
                 print('(live view is not available with parallel workers)')
-            with ProcessPoolExecutor(max_workers=workers) as pool:
+            pool = ProcessPoolExecutor(max_workers=workers)
+            try:
                 futures = [pool.submit(play_single_game, t) for t in tasks]
                 for fut in as_completed(futures):
                     self._record(fut.result(), games, start)
+                    if sprt_stop and self._sprt_decided():
+                        break
+            finally:
+                if self.stopped_early:
+                    # drop queued games and kill the ones still running
+                    for f in futures:
+                        f.cancel()
+                    for proc in list(getattr(pool, '_processes', {}).values()):
+                        proc.terminate()
+                    pool.shutdown(wait=False, cancel_futures=True)
+                else:
+                    pool.shutdown(wait=True)
         else:
             view = LiveView() if show else None
             try:
                 for t in tasks:
                     self._record(play_single_game(t, on_move=view), games, start)
+                    if sprt_stop and self._sprt_decided():
+                        break
             finally:
                 if view:
                     view.close()
@@ -291,6 +312,15 @@ class MatchManager:
         if json_path:
             self.save_json(json_path, score)
         return score
+
+    def _sprt_decided(self):
+        w, d, l, _ = self._wdl()
+        llr, lo, hi, decision = sprt(w, d, l, *self.sprt_bounds)
+        if decision != 'continue':
+            self.stopped_early = decision
+            print(f'SPRT {decision} after {w + d + l} games (llr {llr:.2f}) - stopping early')
+            return True
+        return False
 
     def _record(self, r, total, start):
         self.results.append(r)
@@ -341,7 +371,7 @@ class MatchManager:
                 times[r['white'] if white_moved else r['black']].append(t)
 
         elo, margin = elo_difference(w, d, l)
-        llr, lo, hi, decision = sprt(w, d, l)
+        llr, lo, hi, decision = sprt(w, d, l, *self.sprt_bounds)
         diversity, distinct = opening_diversity([r['uci'] for r in self.results], plies=10)
 
         def pct(x):
@@ -360,7 +390,7 @@ class MatchManager:
         print(f"{'errors':24}{e:>8}")
         print(f"\nScore of {self.name_a}: {w + d / 2:.1f}/{played}")
         print(f"Elo difference: {elo:+.0f} +/- {margin:.0f} (95%)")
-        print(f"SPRT [0, 10] llr {llr:.2f} (bounds {lo:.2f}, {hi:.2f}): {decision}")
+        print(f"SPRT [{self.sprt_bounds[0]:g}, {self.sprt_bounds[1]:g}] llr {llr:.2f} (bounds {lo:.2f}, {hi:.2f}): {decision}")
         print(f"Opening diversity (first 10 plies): {distinct} distinct / {len(self.results)} games "
               f"({diversity:.0%})")
         print('Terminations: ' + ', '.join(f'{k}: {v}' for k, v in reasons.items()))
@@ -423,7 +453,14 @@ def _parse_kwargs(pairs):
                 value = value.lower() == 'true'
             elif value.lower() == 'none':
                 value = None
-        out[key] = value
+        if key.startswith('eval.'):
+            # eval.<name>=value -> eval_params={'<name>': value} (bot v7 tuning)
+            out.setdefault('eval_params', {})[key[5:]] = value
+        elif key.startswith('feat.'):
+            # feat.<name>=false -> features={'<name>': False} (bot v8 ablations)
+            out.setdefault('features', {})[key[5:]] = value
+        else:
+            out[key] = value
     return out
 
 
@@ -431,8 +468,11 @@ def main():
     p = argparse.ArgumentParser(description='Play a series of bot-vs-bot games.')
     p.add_argument('--a', default='v7', choices=BOT_SPECS)
     p.add_argument('--b', default='v6', choices=BOT_SPECS)
-    p.add_argument('--a-arg', action='append', help='constructor argument for bot A, key=value')
+    p.add_argument('--a-arg', action='append',
+                   help='constructor argument for bot A, key=value (weights: eval.<name>=value; v8 features: feat.<name>=false)')
     p.add_argument('--b-arg', action='append', help='constructor argument for bot B, key=value')
+    p.add_argument('--a-name', help='display name of bot A (default: its spec)')
+    p.add_argument('--b-name', help='display name of bot B (needed when both specs are equal)')
     p.add_argument('--games', type=int, default=20)
     p.add_argument('--depth', type=int, default=3)
     p.add_argument('--max-moves', type=int, default=200, help='ply cap per game')
@@ -442,18 +482,25 @@ def main():
     p.add_argument('--workers', type=int, default=1, help='parallel worker processes')
     p.add_argument('--show', action='store_true', help='watch the games in a window')
     p.add_argument('--log-eval', action='store_true', help='record each bot eval per move (JSON)')
+    p.add_argument('--sprt-stop', action='store_true',
+                   help='stop as soon as the SPRT accepts H0 or H1 (--games is the maximum)')
+    p.add_argument('--sprt-bounds', default='0,10', help='SPRT elo0,elo1 (default 0,10)')
     p.add_argument('--pgn')
     p.add_argument('--csv')
     p.add_argument('--json')
     args = p.parse_args()
 
     mm = MatchManager(resolve_bot(args.a), resolve_bot(args.b), depth=args.depth,
-                      name_a=args.a, name_b=args.b, max_moves=args.max_moves,
+                      name_a=args.a_name or args.a,
+                      name_b=args.b_name or (args.b if args.b != args.a or args.a_name else args.b + "'"),
+                      max_moves=args.max_moves,
                       opening_plies=args.opening_plies, seed=args.seed,
                       a_kwargs=_parse_kwargs(args.a_arg), b_kwargs=_parse_kwargs(args.b_arg),
                       openings_file=args.openings, log_eval=args.log_eval)
+    mm.sprt_bounds = tuple(float(x) for x in args.sprt_bounds.split(','))
     mm.run_series(args.games, workers=args.workers, show=args.show,
-                  pgn_path=args.pgn, csv_path=args.csv, json_path=args.json)
+                  pgn_path=args.pgn, csv_path=args.csv, json_path=args.json,
+                  sprt_stop=args.sprt_stop)
 
 
 if __name__ == '__main__':
