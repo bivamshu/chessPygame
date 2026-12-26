@@ -6,6 +6,196 @@ Related documents: [`PROJECT_STATE.md`](PROJECT_STATE.md) (what exists and what 
 
 ---
 
+## 2026-12-27: Training hub: openings, endgames, middlegame, game review
+
+The puzzle trainer covered tactics only. The home screen's Puzzles button is now **Training**, with five modes.
+
+**How to verify:**
+- `python -m pytest tests` (104 tests).
+- `python tools/gui_playtest.py --headless --stockfish <exe>`; `--part main|training|match` runs one part, so the parts can run side by side.
+- `python tools/check_endgames.py --stockfish <exe>` (tablebase check, needs internet) and the same with `--play`.
+
+- **TR1. Shared base** (`src/training.py`, `src/engine.py`, `src/progress.py`): a `Mode` class with board, automatic moves, scrolling lists and text; the hub; Stockfish in a background thread (found through `STOCKFISH_PATH`, the match GUI's saved path, or PATH); progress in `progress/training.sqlite`.
+- **TR2. Opening trainer** (`src/opening_mode.py`, `src/openings.py`, `openings/openings.tsv`): 3,865 named lines in 149 openings from the Lichess opening set (CC0), searchable, for either side. A new line is shown with arrows, then asked from memory; it returns after 1, 3, 7, 14, 30 and 60 days. Short explanations for the main openings.
+- **TR3. Endgame trainer** (`src/endgame_mode.py`, `src/endgames.py`): 33 positions in 6 stages, each with a goal and a lesson. Stockfish defends and spots the move that throws the result away. In drawn positions it picks lines that avoid repeating and keep material. Without Stockfish the built-in bot defends and slips are not spotted.
+- **TR4. Middlegame** (`src/strategy_mode.py`, `src/structures.py`, `strategy/master_games.pgn`): guess the move in 112 master games (Lichess broadcasts, CC BY-SA 4.0), scored by comparing with the game move; PGN files in `books/` (ignored by git) work too, with their comments; 12 pawn structures with plans for both sides, played out against the computer.
+- **TR5. Game review** (`src/review_mode.py`): accuracy, a graph of winning chances, mistakes with the better move, from a saved game or "Find mistakes" on the result card. The player's mistakes and blunders can be added to the puzzle review queue; any nearly equal move is accepted there.
+- **TR6. `main.py`:** games can start from a position (Rematch and `R` repeat it, and the PGN keeps it); disabled green buttons have readable text.
+- **TR7. Checks:** all endgames were checked with the Lichess tablebase, or Stockfish for the one with 8 pieces. This caught several wrong or trivial draft positions. Stockfish also passed every position in the real trainer.
+
+---
+
+## 2026-12-26: Puzzle trainer
+
+First step of turning the app into a training tool. The app could play games but had nothing to practise tactics with.
+
+**How to verify:**
+- Run `python src/main.py` and click **Puzzles**.
+- `python -m pytest tests` gives 92 passed; `python tools/gui_playtest.py --headless` passes, including the new puzzle steps.
+
+- **PZ1. Puzzle library** (`tools/import_puzzles.py`, `puzzles/puzzles.sqlite`, 18 MB):
+  - 71,235 puzzles, rated 399 to 2975, sampled from the 6.2 million in the Lichess puzzle database (CC0, https://database.lichess.org/#puzzles);
+  - only puzzles with rating deviation up to 90, popularity of 85 or more and at least 500 plays, sampled over 100-point rating bands and 30 themes;
+  - every solution was checked for legality with python-chess.
+- **PZ2. Progress** (`src/puzzles.py`): a puzzle rating (Elo, starts at 1000 or a chosen value, changes quickly at first), success rate per theme, and a review queue. A missed puzzle comes back after 1, 3, 7 and 21 days; missing it again starts over. Reviews don't change the rating. Stored in `progress/training.sqlite`, which is user data and ignored by git.
+- **PZ3. Puzzle screens** (`src/puzzle_mode.py`): a menu with 30 themes, Mixed and Review, and three difficulty levels; solving on the normal board with hints, show solution and try again. Only the first try counts, a hint or the solution counts as a miss, and any checkmate is accepted. The themes of a puzzle are shown only once it is over.
+- **PZ4. `main.py`:** a Puzzles button on the home screen; `apply_move` split from `do_move` and `draw_board` from `draw_board_area`, so puzzles share the board, input and animation code.
+- **PZ5. Tests:** `tests/test_puzzles.py` (10 tests) and puzzle steps in `tools/gui_playtest.py`, which use a temporary progress file.
+
+---
+
+## 2026-12-12: New UI in the style of modern chess sites
+
+The layout and interaction follow modern online chess sites in general. It uses no other site's name, logo, piece art or exact colours; the pieces are the project's own.
+
+**How to verify:**
+- Run `python src/main.py` to try it.
+- Run `python tools/gui_playtest.py` to watch the scripted play-test.
+- `python -m pytest tests` gives 49 passed.
+
+- **UI1. New window layout** (`main.py`, 1280×856):
+  - the board has 90 px squares;
+  - a **player bar** above and below the board shows an avatar (the side's king), the name ("You" / "Computer (level)" / White / Black), a "thinking…" indicator, the captured pieces grouped by type, the material lead, and a clock that lights up for the side to move and turns red under 20 s;
+  - a dark sidebar replaces the old 320 px panel.
+- **UI2. Board renderer rewritten** (`game.py`):
+  - the board can be drawn anywhere at any size (`Game(origin, sq)`; the match GUI and replay viewer keep the old defaults);
+  - legal-move **dots** (rings on captures), with promotion squares shown once;
+  - a tinted selected square, a translucent last-move highlight, a red radial **check glow**;
+  - coordinates inside the edge squares;
+  - a white frame on the square under a dragged piece;
+  - **right-click marks** and **right-drag arrows**; doing the same again removes them, and a left click or a move clears them;
+  - a smooth **slide animation** for bot moves and click-to-move moves (120 ms, ease-out); the bot waits for it to finish;
+  - a framed promotion column that dims the board behind it.
+- **UI3. Evaluation bar:**
+  - a short v7 search (depth 6, 0.5 s) runs in its *own* process after every move, so it never takes CPU time from the bot's search or the board;
+  - the bar shows the score in pawns, or M<n> for a forced mate, and the result once the game is over;
+  - it can be switched off on the home screen or with **E**.
+- **UI4. Move list and review:**
+  - the move list is in two columns with alternating row shading and highlights the current move;
+  - clicking a move, the |< < > >| buttons, or the arrow keys / Home / End show earlier positions (from a cached copy of the board);
+  - the board is locked while reviewing and a banner says so; clicking the board returns to the live game;
+  - the clocks don't show as active while reviewing.
+- **UI5. Result card:**
+  - "You Won!" / "You Lost" / "Draw" / "White Won", with the reason;
+  - buttons: Rematch, New Game, Review, Save PGN, and a close (x) button;
+  - clicking the card itself does nothing; clicking the board beside it closes it.
+- **UI6. Home screen:**
+  - vs Computer or vs Friend;
+  - level cards with descriptions, including a new **Max** level (up to 10 s per move);
+  - "I play as" with king icons (White / Random / Black);
+  - 6 time controls (No limit, 1 min, 3|2, 5 min, 10 min, 15|10);
+  - the eval-bar checkbox and a large Play button;
+  - a preview board that faces the chosen colour.
+  - Action buttons are disabled when they can't be used (Undo with no moves, Resign after the game has ended).
+- **UI7. Tests and fixes:**
+  - `tools/gui_playtest.py` now also checks that clicking the result card doesn't close it, review mode (first/next, board locked, return on click), and arrows and marks;
+  - in the match GUI, the "Elo difference" text was shortened so it no longer runs out of the panel.
+
+---
+
+## 2026-12-12: P1 completion pass
+
+**How to verify:**
+- Run `python -m pytest tests` from the repo root. All 48 tests pass.
+- Run `python tools/gui_playtest.py --stockfish <exe>` to watch the scripted play-test.
+
+### Stockfish installed and tested (TODO §5 P1)
+- **C1. Installed Stockfish 19** (official release `sf_19`, `stockfish-windows-x86-64-universal.zip` from github.com/official-stockfish/Stockfish). It's at `D:\stockfish\stockfish-19\stockfish-windows-x86-64-universal.exe`, **outside the repository**, next to its licence (`Copying.txt`, GPLv3). It reports `id name Stockfish 19`, with UCI_Elo from 1320 to 3190.
+- **C2. Real-engine tests:**
+  - `match_manager.py --a v7 --b stockfish --b-arg elo=1320` played 2 games with no errors (v7 won both).
+  - The match GUI played 2 games against Stockfish 19 at Elo 1320 through its real event loop (see C6).
+  - Strength measurements are in C7.
+
+### Engine v7: time management (TODO §3 P1)
+- **C3. Better time management in `select_move`:**
+  - `time_limit` is now a *target*. Before starting each new iteration, `_should_stop` compares the time used with a fraction of the target:
+    - 0.5 by default;
+    - 0.4 when the best move has been the same for 2 iterations, and 0.3 after 3;
+    - 0.75 right after the best move changes, since the position needs a deeper look.
+  - New optional **hard limit `max_time`**, which defaults to `time_limit`. The game GUI sets it to `min(2.5 × target, remaining / 10)` when playing with a clock.
+  - **Unfinished iterations are used:** if time runs out mid-iteration, the best root move found so far in that iteration is played. That move has been fully searched, and the previous best is always searched first.
+  - **Forced moves are instant:** when there's only one legal move, it's played without searching.
+  - `last_info` now also reports `best_move_changes`, `partial_iteration_used` and `forced`.
+  - `bot_worker.py` passes `max_time` through to the bot.
+- **C4. Adjustable evaluation weights:**
+  - new `IntelligentBot(..., eval_params={...})` and `DEFAULT_EVAL_PARAMS`, covering 13 weights: the pawn-structure penalties, bishop pair, rook files, mobility and passed-pawn scales, and the king-safety terms;
+  - the match manager command line accepts `--a-arg eval.<name>=value`, and new `--a-name` / `--b-name` options let v7 play a v7 variant.
+
+### GUI (TODO §2 P1)
+- **C5. Undo gives back clock time:** `main.py` records both clocks at the start of every turn (`clock_history`). Undo restores the clocks to the start of the turn it returns to.
+- **C6. Play-tested** with the new `tools/gui_playtest.py`. It feeds real mouse and keyboard events into the *unmodified* main loops of `main.py` and `match_gui.py`, checks the results and saves screenshots.
+  - **Game GUI checks:**
+    - menu choices: vs bot, black, easy, 3+2;
+    - the board flips and the bot opens;
+    - click-to-move and drag;
+    - Undo takes back 2 plies; Flip; Save; Resign gives 1-0;
+    - the overlay can be dismissed;
+    - castling by drag;
+    - the promotion picker, with underpromotion to a rook giving check (`bxa8=R+`);
+    - the check marker; Fool's mate; theme change.
+  - **Match GUI checks** (real Stockfish 19): typing the path into the field, Start, live moves, and a 2-game match tallied (+1 −1).
+  - **Display problems found from the screenshots and fixed:**
+    - captured-piece icons wrapped onto a second row that spilled out of the player box; they're now smaller (22 px) on a single 15 px-pitch row;
+    - the match GUI printed "Elo -0"; it now prints +0;
+    - saved-file paths were cut off; it now shows the file names only.
+  - The play-test writes its screenshots and saved games to its own output folder (default `playtest_screens/`), never to `games/`.
+
+### Measuring v7 (TODO §3 P1)
+- **C7. Results.** The logs, PGNs and CSVs are in `measurements/`.
+
+  | Series | Games | Result for v7 | Elo |
+  |---|---|---|---|
+  | v7 vs v6, depth 3, 12 workers, 6-ply random openings | 100 | +82 =15 −3 (89.5%) | **+372 ± 86**, SPRT H1 accepted |
+  | v7 vs Stockfish 19, UCI_Elo 1320 | 40 | +33 =2 −5 (85%) | +301 ± 143 |
+  | v7 vs Stockfish 19, UCI_Elo 1600 | 40 | +14 =8 −18 (45%) | −35 ± 97 |
+  | v7 vs Stockfish 19, UCI_Elo 1900 | 40 | +11 =8 −21 (37.5%) | −89 ± 99 |
+  | v7 with passed_pawn_scale 1.5 vs v7, depth 3 | 100 | +42 =10 −48 (47%) | −21 ± 65, not significant |
+  | v7 with mobility_scale 1.5 vs v7, depth 3 | 100 | +38 =18 −44 (47%) | −21 ± 62, not significant |
+
+  - **Stockfish settings:** v7 at 1 s per move; Stockfish at 0.1 s per move; 25-position opening suite with colours swapped; 8 workers.
+  - **Estimate:** v7 is roughly 1600–1800 on Stockfish's UCI_Elo scale. That scale isn't calibrated for 0.1 s moves, and the three levels don't agree within their margins, so this is a rough figure.
+  - **Tuning:** neither weight change helped, so the defaults stay. Picking weights one at a time is too coarse; Texel tuning is now on the roadmap (TODO §3b).
+- **C8. Bot roadmap added to `TODO.md` (§3b):**
+  - a measurement rule for every change;
+  - testing tools first: bench, tactics suite, SPRT early stop, Elo history;
+  - then speed, search, evaluation (Texel tuning first), endgame and opening tasks, split into P1 and P2.
+
+---
+
+## 2026-12-12: Match GUI (bot vs Stockfish)
+
+**How to verify:**
+- Run `python -m pytest tests` from the repo root. All 44 tests pass.
+- Run `python src/match_gui.py` to start the window.
+
+- **MG1. New `src/match_gui.py`:** a pygame window that plays a bot against Stockfish and counts the bot's wins, draws and losses.
+  - **Setup screen:**
+    - choose the bot (**v7, the best bot, is the default**; v6, v4 and random are also available) and its search depth and time per move;
+    - choose the Stockfish executable by typing the path, pasting it with Ctrl+V, using **Browse...** (a native file dialog), or setting `STOCKFISH_PATH`; a found / not found indicator shows below the field;
+    - set Stockfish's strength (full strength, a UCI_Elo limit from 1320 to 3190, or Skill Level 0–20) and its time per move;
+    - set the number of games (colours alternate every game);
+    - choose the openings: the 25-position suite or random 4-ply openings.
+  - **The settings are remembered** in `match_gui_settings.json`, which is git-ignored because it holds a local path.
+  - **Match screen:**
+    - a live board, flipped so the bot is always at the bottom;
+    - a progress bar with elapsed time and ETA;
+    - large **WINS / DRAWS / LOSSES** counters from the bot's point of view;
+    - the score, the Elo difference against the engine with a 95% margin, and an **estimated bot Elo** when Stockfish's Elo is limited;
+    - the current game;
+    - a results list showing each game's outcome, the bot's colour, the reason and the number of plies;
+    - Stop match, then New match / Run again.
+  - **Engine:** games run in a separate process (`match_worker`, using `play_single_game` from the match manager) and send moves and results back through a queue, so the window stays responsive. Stop terminates the process.
+  - **Saving:** finished or stopped matches are saved to `games/` as PGN and CSV (`<bot>_vs_stockfish_<timestamp>`).
+  - *Verified:*
+    - a headless smoke test ran 4 games against the fake UCI engine, streaming 133 live moves, then the result counts, saved files, the missing-path check and Stop;
+    - screenshots of both screens checked for layout (long termination reasons were then truncated so they fit the panel);
+    - a new pytest, `test_match_gui_runs_series_against_engine`.
+  - *Not verified:* a match against a real Stockfish, which isn't installed on this machine.
+
+- **MG2. Fix: saving crashed when the save folder was on a different drive.** `os.path.relpath` raises `ValueError` on Windows when the two paths are on different drives. The new test found it in the match GUI, and the same code was in the game's Save button (`main.py`). Both now fall back to the absolute path.
+
+---
+
 ## 2026-12-12: P1 pass (all P1 items from `TODO.md`)
 
 **How to verify:**

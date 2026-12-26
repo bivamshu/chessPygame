@@ -3,3 +3,7 @@ __pycache__/
 .pytest_cache/
 .venv/
 games/
+match_gui_settings.json
+playtest_screens/
+progress/
+books/
